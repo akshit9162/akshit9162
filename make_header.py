@@ -1,74 +1,122 @@
-"""Generate assets/header-{light,dark}.svg: name + tagline, and a deploy gate that lets
-two versions through and blocks the worse one. Pure CSS animation, 12 s loop."""
+"""Generate assets/header-{light,dark}.svg.
+
+Dark: an oscilloscope. The beam sweeps a step response that rings and settles, then the
+time base sweeps again and writes the name in single-stroke vector type, the way old
+scopes drew text. Light: the same signal on a pen plotter's graph paper.
+
+Needs: pip install Hershey-Fonts. Run: python3 make_header.py
+"""
+from math import cos, exp
 from pathlib import Path
 
-THEMES = {
-    "light": dict(bg="#ffffff", fg="#16181d", mu="#5b6170", line="#d0d7de", chip="#f3f4f6",
-                  chip_fg="#16181d", ok="#1f8a5c", bad="#cf3b3b", idle="#8c959f"),
-    "dark": dict(bg="#0d1117", fg="#e6edf3", mu="#8b949e", line="#30363d", chip="#161b22",
-                 chip_fg="#e6edf3", ok="#3fb68b", bad="#f0605d", idle="#6e7681"),
-}
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+from HersheyFonts import HersheyFonts
 
-# Track geometry (right side). Chips start at x0 and the gate sits at GATE.
-X0, GATE, OUT, BACK = 595, 775, 870, 690
-CHIPS = [("v13", "pass"), ("v14", "block"), ("v15", "pass")]
+W, H = 1000, 240
+LOOP = 12  # seconds
+
+THEMES = {
+    "dark": dict(bg="#06110c", bezel="#0b1a13", minor="#123323", major="#1b4a33", ink="#8dffc1",
+                 dim="#3f8f66", glow=True, rest=.38),
+    "light": dict(bg="#f8f3e8", bezel="#f8f3e8", minor="#efdcc9", major="#e3bd9c", ink="#1c2c4c",
+                  dim="#8a6f58", glow=False, rest=.6),
+}
+
+
+def strokes(text: str, font: str, height: float, x: float, baseline: float) -> list[list[tuple[float, float]]]:
+    """Hershey text as pen-down polylines, in SVG coordinates."""
+    f = HersheyFonts()
+    f.load_default_font(font)
+    f.normalize_rendering(height)
+    runs: list[list[tuple[float, float]]] = []
+    for (x1, y1), (x2, y2) in f.lines_for_text(text):
+        a, b = (x + x1, baseline - y1), (x + x2, baseline - y2)
+        if runs and runs[-1][-1] == a:
+            runs[-1].append(b)
+        else:
+            runs.append([a, b])
+    return runs
+
+
+def d_of(runs) -> str:
+    return " ".join("M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in r) for r in runs)
+
+
+def step_response() -> str:
+    """Flat, then a step at 60% of the screen that overshoots, rings and settles."""
+    x0, x1, low, high = 40, W - 40, 200, 118
+    step_at = x0 + 0.6 * (x1 - x0)
+    pts = []
+    for i in range(481):
+        x = x0 + (x1 - x0) * i / 480
+        t = (x - step_at) / 34
+        y = low if t < 0 else high + (low - high) * exp(-0.5 * t) * cos(2.6 * t)
+        pts.append((x, y))
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
 
 
 def svg(t: dict) -> str:
-    to_gate = GATE - X0 - 54          # chip right edge stops just before the gate
-    through = OUT - X0
-    back = BACK - X0
+    name = strokes("Akshit Gupta", "scripts", 74, 58, 118)
+    tag = strokes("I build the tools that make AI agents safe to change.", "futural", 17, 62, 150)
+    readout = strokes("CH1  200mV/div     M 5ms     TRIG  RISE", "futural", 10, 44, 30)
+    stamp = strokes("EEE   BITS PILANI HYDERABAD", "futural", 10, W - 238, 30)
+
+    grid = []
+    for i in range(11):
+        x = 40 + i * (W - 80) / 10
+        grid.append(f'<line x1="{x:.1f}" y1="40" x2="{x:.1f}" y2="{H - 20}" class="g{"M" if i in (0, 5, 10) else ""}"/>')
+    for j in range(5):
+        y = 40 + j * (H - 60) / 4
+        grid.append(f'<line x1="40" y1="{y:.1f}" x2="{W - 40}" y2="{y:.1f}" class="g{"M" if j in (0, 2, 4) else ""}"/>')
+    ticks = []
+    cy, cx = 40 + 2 * (H - 60) / 4, W / 2
+    for k in range(51):
+        x = 40 + k * (W - 80) / 50
+        ticks.append(f'<line x1="{x:.1f}" y1="{cy - 3}" x2="{x:.1f}" y2="{cy + 3}" class="gM"/>')
+    for k in range(21):
+        y = 40 + k * (H - 60) / 20
+        ticks.append(f'<line x1="{cx - 3}" y1="{y:.1f}" x2="{cx + 3}" y2="{y:.1f}" class="gM"/>')
+
+    glow = ('<filter id="glow" x="-5%" y="-30%" width="110%" height="160%">'
+            '<feGaussianBlur stdDeviation="2.2" result="b"/>'
+            '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            if t["glow"] else "")
+    fl = ' filter="url(#glow)"' if t["glow"] else ""
+    p = LOOP / 100  # seconds per percent
     css = f"""
-.chip{{animation:12s cubic-bezier(.45,.2,.25,1) infinite both;opacity:0}}
-.chip rect{{fill:{t['chip']};stroke:{t['line']};animation:12s linear infinite both}}
-.c0{{animation-delay:0s}}.c1{{animation-delay:4s}}.c2{{animation-delay:8s}}
-.c0 rect{{animation-delay:0s}}.c1 rect{{animation-delay:4s}}.c2 rect{{animation-delay:8s}}
-@keyframes pass{{0%{{transform:translateX(0);opacity:0}}3%{{opacity:1}}11%,18%{{transform:translateX({to_gate}px);opacity:1}}
- 28%{{transform:translateX({through}px);opacity:0}}100%{{transform:translateX({through}px);opacity:0}}}}
-@keyframes block{{0%{{transform:translateX(0);opacity:0}}3%{{opacity:1}}11%{{transform:translateX({to_gate}px)}}
- 12.5%{{transform:translateX({to_gate - 6}px)}}14%{{transform:translateX({to_gate}px)}}15.5%{{transform:translateX({to_gate - 4}px)}}
- 18%{{transform:translateX({to_gate}px);opacity:1}}28%{{transform:translateX({back}px);opacity:0}}100%{{transform:translateX({back}px);opacity:0}}}}
-@keyframes okfill{{0%,11%{{stroke:{t['line']}}}12%,28%{{stroke:{t['ok']}}}100%{{stroke:{t['line']}}}}}
-@keyframes badfill{{0%,11%{{stroke:{t['line']}}}12%,28%{{stroke:{t['bad']}}}100%{{stroke:{t['line']}}}}}
-.lamp{{animation:12s linear infinite both;fill:{t['idle']}}}
-@keyframes lamp{{0%,11%{{fill:{t['idle']}}}12%,26%{{fill:{t['ok']}}}27%,44.3%{{fill:{t['idle']}}}45.3%,59.3%{{fill:{t['bad']}}}
- 60.3%,77.7%{{fill:{t['idle']}}}78.7%,92.7%{{fill:{t['ok']}}}93.7%,100%{{fill:{t['idle']}}}}}
-.cap{{opacity:0;animation:12s linear infinite both}}
-.k0{{animation-delay:0s}}.k1{{animation-delay:4s}}.k2{{animation-delay:8s}}
-@keyframes cap{{0%,11%{{opacity:0}}13%,25%{{opacity:1}}28%,100%{{opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{.chip,.chip rect,.lamp,.cap{{animation:none}}.c0{{opacity:1;transform:translateX({to_gate}px)}}.k0{{opacity:1}}}}
+.g{{stroke:{t['minor']};stroke-width:1}}.gM{{stroke:{t['major']};stroke-width:1}}
+.ink{{fill:none;stroke:{t['ink']};stroke-linecap:round;stroke-linejoin:round}}
+.dim{{fill:none;stroke:{t['dim']};stroke-width:1.1;stroke-linecap:round}}
+.sig{{stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;animation:sig {LOOP}s linear infinite}}
+@keyframes sig{{0%{{stroke-dashoffset:1;opacity:1}}{2.2/p:.1f}%{{stroke-dashoffset:0;opacity:1}}
+ {5/p:.1f}%{{opacity:{t['rest']}}}{10.4/p:.1f}%{{stroke-dashoffset:0;opacity:{t['rest']}}}{11.4/p:.1f}%,100%{{stroke-dashoffset:0;opacity:0}}}}
+.name{{stroke-width:2.6}}.tag{{stroke-width:1.5}}
+.wipe{{animation:wipe {LOOP}s linear infinite}}
+@keyframes wipe{{0%,{1.6/p:.1f}%{{transform:scaleX(0)}}{4.6/p:.1f}%,100%{{transform:scaleX(1)}}}}
+.write{{animation:write {LOOP}s linear infinite}}
+@keyframes write{{0%,{1.6/p:.1f}%{{opacity:1}}{10.4/p:.1f}%{{opacity:1}}{11.4/p:.1f}%,100%{{opacity:0}}}}
+.beam{{fill:{t['ink']};animation:beam {LOOP}s linear infinite}}
+@keyframes beam{{0%,{1.6/p:.1f}%{{transform:translateX(0);opacity:0}}{1.7/p:.1f}%{{opacity:1}}
+ {4.5/p:.1f}%{{opacity:1}}{4.6/p:.1f}%,100%{{transform:translateX({W - 80}px);opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{.sig,.wipe,.write,.beam{{animation:none}}.sig{{stroke-dashoffset:0;opacity:{t['rest']}}}.beam{{opacity:0}}}}
 """
-    chips = []
-    for i, (label, kind) in enumerate(CHIPS):
-        anim = "pass" if kind == "pass" else "block"
-        fill = "okfill" if kind == "pass" else "badfill"
-        chips.append(
-            f'<g class="chip c{i}" style="animation-name:{anim}">'
-            f'<rect x="{X0}" y="79" width="50" height="28" rx="7" stroke-width="1.5" style="animation-name:{fill}"/>'
-            f'<text x="{X0 + 25}" y="98" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t["chip_fg"]}">{label}</text></g>')
-    caps = [("live: no worse", t["ok"]), ("blocked: worse on 2 inputs", t["bad"]), ("live: no worse", t["ok"])]
-    captions = "".join(
-        f'<text class="cap k{i}" style="animation-name:cap" x="{GATE}" y="150" text-anchor="middle" '
-        f'font-family="{MONO}" font-size="12" fill="{c}">{s}</text>' for i, (s, c) in enumerate(caps))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-label="Akshit Gupta: I build the tools that make AI agents safe to change. A deploy gate lets two versions through and blocks the worse one.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Akshit Gupta. I build the tools that make AI agents safe to change.">
+<defs>{glow}<clipPath id="sweep"><rect class="wipe" x="40" y="0" width="{W - 80}" height="{H}" style="transform-origin:40px 0"/></clipPath></defs>
 <style>{css}</style>
-<rect width="900" height="190" fill="{t['bg']}"/>
-<rect x="48" y="52" width="6" height="86" rx="3" fill="{t['ok']}"/>
-<text x="76" y="92" font-family="{FONT}" font-size="44" font-weight="700" fill="{t['fg']}">Akshit Gupta</text>
-<text x="78" y="128" font-family="{FONT}" font-size="20" fill="{t['mu']}">I build the tools that make AI agents safe to change.</text>
-<line x1="{X0 - 10}" y1="93" x2="{OUT + 10}" y2="93" stroke="{t['line']}" stroke-width="2" stroke-dasharray="4 6"/>
-<rect x="{GATE - 3}" y="62" width="6" height="62" rx="3" fill="{t['fg']}" opacity=".85"/>
-<circle class="lamp" style="animation-name:lamp" cx="{GATE}" cy="50" r="7"/>
-<text x="{GATE}" y="34" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{t['mu']}">gate</text>
-{''.join(chips)}
-{captions}
+<rect width="{W}" height="{H}" rx="18" fill="{t['bezel']}"/>
+<rect x="28" y="14" width="{W - 56}" height="{H - 22}" rx="12" fill="{t['bg']}"/>
+{''.join(grid)}{''.join(ticks)}
+<path class="dim" d="{d_of(readout)}"/><path class="dim" d="{d_of(stamp)}"/>
+<path class="ink sig" pathLength="1" d="{step_response()}"{fl}/>
+<g class="write" clip-path="url(#sweep)"{fl}>
+<path class="ink name" d="{d_of(name)}"/>
+<path class="ink tag" d="{d_of(tag)}"/>
+</g>
+<rect class="beam" x="38" y="40" width="3" height="{H - 60}" rx="1.5" opacity="0"{fl}/>
 </svg>
 """
 
 
 out = Path(__file__).parent / "assets"
-for name, theme in THEMES.items():
-    (out / f"header-{name}.svg").write_text(svg(theme))
+for theme_name, theme in THEMES.items():
+    (out / f"header-{theme_name}.svg").write_text(svg(theme))
 print("wrote", *sorted(p.name for p in out.glob("header-*.svg")))
