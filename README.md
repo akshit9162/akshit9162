@@ -17,6 +17,7 @@ I build agent infrastructure: deploy gates, RL environments and evals. Electrica
 
 ### Merged upstream
 
+- **[GitNexus](https://github.com/abhigyanpatwari/GitNexus)**: `detect_changes` maps each diff hunk on the side of the diff the index holds, so deleted functions are no longer missed ([#4148](https://github.com/abhigyanpatwari/GitNexus/pull/4148)).
 - **Mozilla [Otari](https://github.com/mozilla-ai/otari)**: guardrail headers on streamed responses ([#2994](https://github.com/mozilla-ai/otari/pull/2994)), a clear error for blocked web access ([#3056](https://github.com/mozilla-ai/otari/pull/3056)), the guardrail error code documented ([#3454](https://github.com/mozilla-ai/otari/pull/3454)).
 - **Cognizant [agentic-web](https://github.com/cognizant-ai-labs/agentic-web)**: sites can pay for their own default router ([#55](https://github.com/cognizant-ai-labs/agentic-web/pull/55)), owners confirm each public read ([#83](https://github.com/cognizant-ai-labs/agentic-web/pull/83)).
 - **OWASP [GenAI Red Team Lab](https://github.com/GenAI-Security-Project/GenAI-Red-Team-Lab)**: a lab where a poisoned SKILL.md hijacks a coding agent ([#109](https://github.com/GenAI-Security-Project/GenAI-Red-Team-Lab/pull/109)).
