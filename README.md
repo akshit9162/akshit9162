@@ -9,11 +9,12 @@ I build agent infrastructure: deploy gates, RL environments and evals. Electrica
 
 ### Things I've built
 
-- **[Tidegate](https://github.com/akshit9162/tidegate)**: a deploy gate for AI agents. Every deploy replays real inputs on the new and the live version, and it goes live only if it does no worse. On [npm](https://www.npmjs.com/package/tidegate).
-- **[skillscout](https://github.com/akshit9162/skillscout)**: a weekly index of new agent skills and tooling for each kind of work, so your agent's skills stay current.
-- **[gst-env](https://github.com/akshit9162/gst-env-core)**: an RL environment for India's GSTR-3B tax filing, graded on the outcome, with checks against reward hacking.
-- **[Rayo](https://github.com/akshit9162/rayo)**: a search engine for the open agentic web. It crawls agent links and ranks sites on evidence.
-- **[logkv](https://github.com/akshit9162/logkv)** and **[raftkv](https://github.com/akshit9162/raftkv)**: a crash-safe key-value store in C++20, and Raft from scratch in Go.
+- **[Tidegate](https://github.com/akshit9162/tidegate)**: a deploy gate for AI agents. Every deploy replays real inputs on the new and the live version, and it goes live only if it does no worse. **12 versions** of my PR agent deployed through it. On [npm](https://www.npmjs.com/package/tidegate).
+- **[skillscout](https://github.com/akshit9162/skillscout)**: a weekly index of **32,895 agent skills**, scored on your machine for each kind of work, scanned before install.
+- **[gst-env](https://github.com/akshit9162/gst-env-core)**: an RL environment for India's GSTR-3B tax filing, graded on the outcome. Doing nothing or guessing scores **0**; the best open-weight model passes **53%**.
+- **[Rayo](https://github.com/akshit9162/rayo)**: a search engine for the open agentic web. It crawls **294 agent networks** daily and ranks them on evidence.
+- **[logkv](https://github.com/akshit9162/logkv)** and **[raftkv](https://github.com/akshit9162/raftkv)**: a crash-safe key-value store in C++20, and Raft from scratch in Go. **0 acknowledged writes lost** under `kill -9` in both.
+- **[fourtheye](https://github.com/akshit9162/fourtheye)**: listeners for AI agents. It watches email, GitHub, feeds and APIs and wakes the agent when something it cares about happens.
 
 ### Merged upstream
 
