@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="372" viewBox="0 0 1000 372" role="img" aria-label="Agents change every day. Mine ship with proof. I build the tools that make AI agents safe to change. Below, an oscilloscope trace steps up, rings and settles.">
+<defs><filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><style>@font-face{font-family:"mono500";src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"sans400";src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"sans600";src:url(data:font/woff2;base64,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) format("woff2")}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.late{opacity:0;animation:late .6s 2s forwards}
+@keyframes late{to{opacity:1}}
+.loop{stroke-dasharray:1;stroke-dashoffset:1;animation:loop 7s linear infinite}@keyframes loop{0%{stroke-dashoffset:1;opacity:1}35%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.draw,.loop{stroke-dashoffset:0}.late{opacity:1}}</style>
+<text x="0.0" y="52.0" font-family="sans600" font-size="52" fill="#f0f6fc" letter-spacing="-0.02em">Agents change every day.</text>
+<text x="0.0" y="109.2" font-family="sans600" font-size="52" fill="#9198a1" letter-spacing="-0.02em">Mine ship with proof.</text>
+<text x="0.0" y="168.4" font-family="sans400" font-size="18" fill="#f0f6fc">I build the tools that make AI agents safe to change.</text>
+<rect x="0" y="200" width="1000" height="168" rx="10" fill="#0b0f14" stroke="#262d36"/>
+<line x1="50.0" y1="201" x2="50.0" y2="367" stroke="#17202a"/>
+<line x1="100.0" y1="201" x2="100.0" y2="367" stroke="#17202a"/>
+<line x1="150.0" y1="201" x2="150.0" y2="367" stroke="#17202a"/>
+<line x1="200.0" y1="201" x2="200.0" y2="367" stroke="#17202a"/>
+<line x1="250.0" y1="201" x2="250.0" y2="367" stroke="#17202a"/>
+<line x1="300.0" y1="201" x2="300.0" y2="367" stroke="#17202a"/>
+<line x1="350.0" y1="201" x2="350.0" y2="367" stroke="#17202a"/>
+<line x1="400.0" y1="201" x2="400.0" y2="367" stroke="#17202a"/>
+<line x1="450.0" y1="201" x2="450.0" y2="367" stroke="#17202a"/>
+<line x1="500.0" y1="201" x2="500.0" y2="367" stroke="#17202a"/>
+<line x1="550.0" y1="201" x2="550.0" y2="367" stroke="#17202a"/>
+<line x1="600.0" y1="201" x2="600.0" y2="367" stroke="#17202a"/>
+<line x1="650.0" y1="201" x2="650.0" y2="367" stroke="#17202a"/>
+<line x1="700.0" y1="201" x2="700.0" y2="367" stroke="#17202a"/>
+<line x1="750.0" y1="201" x2="750.0" y2="367" stroke="#17202a"/>
+<line x1="800.0" y1="201" x2="800.0" y2="367" stroke="#17202a"/>
+<line x1="850.0" y1="201" x2="850.0" y2="367" stroke="#17202a"/>
+<line x1="900.0" y1="201" x2="900.0" y2="367" stroke="#17202a"/>
+<line x1="950.0" y1="201" x2="950.0" y2="367" stroke="#17202a"/>
+<line x1="1" y1="242.0" x2="999" y2="242.0" stroke="#17202a"/>
+<line x1="1" y1="284.0" x2="999" y2="284.0" stroke="#17202a"/>
+<line x1="1" y1="326.0" x2="999" y2="326.0" stroke="#17202a"/>
+<line x1="10.0" y1="281.5" x2="10.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="20.0" y1="281.5" x2="20.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="30.0" y1="281.5" x2="30.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="40.0" y1="281.5" x2="40.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="50.0" y1="281.5" x2="50.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="60.0" y1="281.5" x2="60.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="70.0" y1="281.5" x2="70.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="80.0" y1="281.5" x2="80.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="90.0" y1="281.5" x2="90.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="100.0" y1="281.5" x2="100.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="110.0" y1="281.5" x2="110.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="120.0" y1="281.5" x2="120.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="130.0" y1="281.5" x2="130.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="140.0" y1="281.5" x2="140.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="150.0" y1="281.5" x2="150.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="160.0" y1="281.5" x2="160.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="170.0" y1="281.5" x2="170.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="180.0" y1="281.5" x2="180.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="190.0" y1="281.5" x2="190.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="200.0" y1="281.5" x2="200.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="210.0" y1="281.5" x2="210.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="220.0" y1="281.5" x2="220.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="230.0" y1="281.5" x2="230.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="240.0" y1="281.5" x2="240.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="250.0" y1="281.5" x2="250.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="260.0" y1="281.5" x2="260.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="270.0" y1="281.5" x2="270.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="280.0" y1="281.5" x2="280.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="290.0" y1="281.5" x2="290.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="300.0" y1="281.5" x2="300.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="310.0" y1="281.5" x2="310.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="320.0" y1="281.5" x2="320.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="330.0" y1="281.5" x2="330.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="340.0" y1="281.5" x2="340.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="350.0" y1="281.5" x2="350.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="360.0" y1="281.5" x2="360.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="370.0" y1="281.5" x2="370.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="380.0" y1="281.5" x2="380.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="390.0" y1="281.5" x2="390.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="400.0" y1="281.5" x2="400.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="410.0" y1="281.5" x2="410.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="420.0" y1="281.5" x2="420.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="430.0" y1="281.5" x2="430.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="440.0" y1="281.5" x2="440.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="450.0" y1="281.5" x2="450.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="460.0" y1="281.5" x2="460.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="470.0" y1="281.5" x2="470.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="480.0" y1="281.5" x2="480.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="490.0" y1="281.5" x2="490.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="500.0" y1="281.5" x2="500.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="510.0" y1="281.5" x2="510.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="520.0" y1="281.5" x2="520.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="530.0" y1="281.5" x2="530.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="540.0" y1="281.5" x2="540.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="550.0" y1="281.5" x2="550.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="560.0" y1="281.5" x2="560.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="570.0" y1="281.5" x2="570.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="580.0" y1="281.5" x2="580.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="590.0" y1="281.5" x2="590.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="600.0" y1="281.5" x2="600.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="610.0" y1="281.5" x2="610.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="620.0" y1="281.5" x2="620.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="630.0" y1="281.5" x2="630.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="640.0" y1="281.5" x2="640.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="650.0" y1="281.5" x2="650.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="660.0" y1="281.5" x2="660.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="670.0" y1="281.5" x2="670.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="680.0" y1="281.5" x2="680.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="690.0" y1="281.5" x2="690.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="700.0" y1="281.5" x2="700.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="710.0" y1="281.5" x2="710.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="720.0" y1="281.5" x2="720.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="730.0" y1="281.5" x2="730.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="740.0" y1="281.5" x2="740.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="750.0" y1="281.5" x2="750.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="760.0" y1="281.5" x2="760.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="770.0" y1="281.5" x2="770.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="780.0" y1="281.5" x2="780.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="790.0" y1="281.5" x2="790.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="800.0" y1="281.5" x2="800.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="810.0" y1="281.5" x2="810.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="820.0" y1="281.5" x2="820.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="830.0" y1="281.5" x2="830.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="840.0" y1="281.5" x2="840.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="850.0" y1="281.5" x2="850.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="860.0" y1="281.5" x2="860.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="870.0" y1="281.5" x2="870.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="880.0" y1="281.5" x2="880.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="890.0" y1="281.5" x2="890.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="900.0" y1="281.5" x2="900.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="910.0" y1="281.5" x2="910.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="920.0" y1="281.5" x2="920.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="930.0" y1="281.5" x2="930.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="940.0" y1="281.5" x2="940.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="950.0" y1="281.5" x2="950.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="960.0" y1="281.5" x2="960.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="970.0" y1="281.5" x2="970.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="980.0" y1="281.5" x2="980.0" y2="286.5" stroke="#1f2a36"/>
+<line x1="990.0" y1="281.5" x2="990.0" y2="286.5" stroke="#1f2a36"/>
+<text x="14.0" y="218.0" font-family="mono500" font-size="10.5" fill="#5c6570" letter-spacing="0.6">CH1  DEPLOY      M 5ms      TRIG  RISE</text>
+<path class="loop" pathLength="1" d="M8.0 344.0 L10.0 344.0 L11.9 344.0 L13.9 344.0 L15.9 344.0 L17.8 344.0 L19.8 344.0 L21.8 344.0 L23.7 344.0 L25.7 344.0 L27.7 344.0 L29.6 344.0 L31.6 344.0 L33.6 344.0 L35.6 344.0 L37.5 344.0 L39.5 344.0 L41.5 344.0 L43.4 344.0 L45.4 344.0 L47.4 344.0 L49.3 344.0 L51.3 344.0 L53.3 344.0 L55.2 344.0 L57.2 344.0 L59.2 344.0 L61.1 344.0 L63.1 344.0 L65.1 344.0 L67.0 344.0 L69.0 344.0 L71.0 344.0 L72.9 344.0 L74.9 344.0 L76.9 344.0 L78.8 344.0 L80.8 344.0 L82.8 344.0 L84.8 344.0 L86.7 344.0 L88.7 344.0 L90.7 344.0 L92.6 344.0 L94.6 344.0 L96.6 344.0 L98.5 344.0 L100.5 344.0 L102.5 344.0 L104.4 344.0 L106.4 344.0 L108.4 344.0 L110.3 344.0 L112.3 344.0 L114.3 344.0 L116.2 344.0 L118.2 344.0 L120.2 344.0 L122.1 344.0 L124.1 344.0 L126.1 344.0 L128.0 344.0 L130.0 344.0 L132.0 344.0 L134.0 344.0 L135.9 344.0 L137.9 344.0 L139.9 344.0 L141.8 344.0 L143.8 344.0 L145.8 344.0 L147.7 344.0 L149.7 344.0 L151.7 344.0 L153.6 344.0 L155.6 344.0 L157.6 344.0 L159.5 344.0 L161.5 344.0 L163.5 344.0 L165.4 344.0 L167.4 344.0 L169.4 344.0 L171.3 344.0 L173.3 344.0 L175.3 344.0 L177.2 344.0 L179.2 344.0 L181.2 344.0 L183.2 344.0 L185.1 344.0 L187.1 344.0 L189.1 344.0 L191.0 344.0 L193.0 344.0 L195.0 344.0 L196.9 344.0 L198.9 344.0 L200.9 344.0 L202.8 344.0 L204.8 344.0 L206.8 344.0 L208.7 344.0 L210.7 344.0 L212.7 344.0 L214.6 344.0 L216.6 344.0 L218.6 344.0 L220.5 344.0 L222.5 344.0 L224.5 344.0 L226.4 344.0 L228.4 344.0 L230.4 344.0 L232.4 344.0 L234.3 344.0 L236.3 344.0 L238.3 344.0 L240.2 344.0 L242.2 344.0 L244.2 344.0 L246.1 344.0 L248.1 344.0 L250.1 344.0 L252.0 344.0 L254.0 344.0 L256.0 344.0 L257.9 344.0 L259.9 344.0 L261.9 344.0 L263.8 344.0 L265.8 344.0 L267.8 344.0 L269.7 344.0 L271.7 344.0 L273.7 344.0 L275.6 344.0 L277.6 344.0 L279.6 344.0 L281.6 344.0 L283.5 344.0 L285.5 344.0 L287.5 344.0 L289.4 344.0 L291.4 344.0 L293.4 344.0 L295.3 344.0 L297.3 344.0 L299.3 344.0 L301.2 344.0 L303.2 344.0 L305.2 344.0 L307.1 344.0 L309.1 344.0 L311.1 344.0 L313.0 344.0 L315.0 344.0 L317.0 344.0 L318.9 344.0 L320.9 344.0 L322.9 344.0 L324.8 344.0 L326.8 344.0 L328.8 344.0 L330.8 344.0 L332.7 344.0 L334.7 344.0 L336.7 344.0 L338.6 344.0 L340.6 344.0 L342.6 344.0 L344.5 344.0 L346.5 344.0 L348.5 344.0 L350.4 344.0 L352.4 344.0 L354.4 344.0 L356.3 344.0 L358.3 344.0 L360.3 344.0 L362.2 344.0 L364.2 344.0 L366.2 344.0 L368.1 344.0 L370.1 344.0 L372.1 344.0 L374.0 344.0 L376.0 344.0 L378.0 344.0 L380.0 344.0 L381.9 344.0 L383.9 344.0 L385.9 344.0 L387.8 344.0 L389.8 344.0 L391.8 344.0 L393.7 344.0 L395.7 344.0 L397.7 344.0 L399.6 344.0 L401.6 344.0 L403.6 344.0 L405.5 344.0 L407.5 344.0 L409.5 344.0 L411.4 344.0 L413.4 344.0 L415.4 344.0 L417.3 344.0 L419.3 344.0 L421.3 344.0 L423.2 344.0 L425.2 344.0 L427.2 344.0 L429.2 344.0 L431.1 344.0 L433.1 344.0 L435.1 344.0 L437.0 344.0 L439.0 344.0 L441.0 344.0 L442.9 344.0 L444.9 344.0 L446.9 344.0 L448.8 344.0 L450.8 344.0 L452.8 344.0 L454.7 344.0 L456.7 344.0 L458.7 344.0 L460.6 344.0 L462.6 344.0 L464.6 344.0 L466.5 344.0 L468.5 344.0 L470.5 344.0 L472.4 344.0 L474.4 344.0 L476.4 344.0 L478.4 344.0 L480.3 344.0 L482.3 344.0 L484.3 344.0 L486.2 344.0 L488.2 344.0 L490.2 344.0 L492.1 344.0 L494.1 344.0 L496.1 344.0 L498.0 344.0 L500.0 344.0 L502.0 344.0 L503.9 344.0 L505.9 344.0 L507.9 344.0 L509.8 344.0 L511.8 344.0 L513.8 344.0 L515.7 344.0 L517.7 344.0 L519.7 344.0 L521.6 344.0 L523.6 344.0 L525.6 344.0 L527.6 344.0 L529.5 344.0 L531.5 344.0 L533.5 344.0 L535.4 344.0 L537.4 344.0 L539.4 344.0 L541.3 344.0 L543.3 344.0 L545.3 344.0 L547.2 344.0 L549.2 344.0 L551.2 341.7 L553.1 335.9 L555.1 328.0 L557.1 318.3 L559.0 307.3 L561.0 295.3 L563.0 282.7 L564.9 269.9 L566.9 257.4 L568.9 245.5 L570.8 234.5 L572.8 224.6 L574.8 216.1 L576.8 209.1 L578.7 203.7 L580.7 200.1 L582.7 198.1 L584.6 197.7 L586.6 198.9 L588.6 201.6 L590.5 205.4 L592.5 210.3 L594.5 216.1 L596.4 222.5 L598.4 229.2 L600.4 236.2 L602.3 243.1 L604.3 249.8 L606.3 256.0 L608.2 261.7 L610.2 266.7 L612.2 270.9 L614.1 274.2 L616.1 276.6 L618.1 278.0 L620.0 278.6 L622.0 278.3 L624.0 277.2 L626.0 275.3 L627.9 272.9 L629.9 269.9 L631.9 266.5 L633.8 262.9 L635.8 259.1 L637.8 255.3 L639.7 251.6 L641.7 248.1 L643.7 244.9 L645.6 242.0 L647.6 239.5 L649.6 237.5 L651.5 236.0 L653.5 235.0 L655.5 234.4 L657.4 234.4 L659.4 234.8 L661.4 235.7 L663.3 236.9 L665.3 238.4 L667.3 240.2 L669.2 242.1 L671.2 244.1 L673.2 246.2 L675.2 248.3 L677.1 250.2 L679.1 252.1 L681.1 253.8 L683.0 255.2 L685.0 256.4 L687.0 257.4 L688.9 258.0 L690.9 258.4 L692.9 258.5 L694.8 258.4 L696.8 258.0 L698.8 257.5 L700.7 256.7 L702.7 255.8 L704.7 254.8 L706.6 253.7 L708.6 252.5 L710.6 251.4 L712.5 250.3 L714.5 249.3 L716.5 248.3 L718.4 247.5 L720.4 246.8 L722.4 246.2 L724.4 245.7 L726.3 245.5 L728.3 245.3 L730.3 245.4 L732.2 245.5 L734.2 245.8 L736.2 246.2 L738.1 246.6 L740.1 247.2 L742.1 247.7 L744.0 248.3 L746.0 249.0 L748.0 249.6 L749.9 250.2 L751.9 250.7 L753.9 251.2 L755.8 251.6 L757.8 252.0 L759.8 252.2 L761.7 252.4 L763.7 252.5 L765.7 252.6 L767.6 252.5 L769.6 252.4 L771.6 252.2 L773.6 252.0 L775.5 251.7 L777.5 251.4 L779.5 251.0 L781.4 250.7 L783.4 250.4 L785.4 250.0 L787.3 249.7 L789.3 249.5 L791.3 249.2 L793.2 249.0 L795.2 248.8 L797.2 248.7 L799.1 248.6 L801.1 248.6 L803.1 248.6 L805.0 248.7 L807.0 248.8 L809.0 248.9 L810.9 249.0 L812.9 249.2 L814.9 249.4 L816.8 249.5 L818.8 249.7 L820.8 249.9 L822.8 250.1 L824.7 250.2 L826.7 250.4 L828.7 250.5 L830.6 250.6 L832.6 250.7 L834.6 250.7 L836.5 250.8 L838.5 250.8 L840.5 250.7 L842.4 250.7 L844.4 250.6 L846.4 250.6 L848.3 250.5 L850.3 250.4 L852.3 250.3 L854.2 250.2 L856.2 250.1 L858.2 250.0 L860.1 249.9 L862.1 249.8 L864.1 249.8 L866.0 249.7 L868.0 249.6 L870.0 249.6 L872.0 249.6 L873.9 249.6 L875.9 249.6 L877.9 249.6 L879.8 249.6 L881.8 249.7 L883.8 249.7 L885.7 249.8 L887.7 249.8 L889.7 249.9 L891.6 249.9 L893.6 250.0 L895.6 250.0 L897.5 250.1 L899.5 250.1 L901.5 250.2 L903.4 250.2 L905.4 250.2 L907.4 250.2 L909.3 250.2 L911.3 250.2 L913.3 250.2 L915.2 250.2 L917.2 250.2 L919.2 250.2 L921.2 250.1 L923.1 250.1 L925.1 250.1 L927.1 250.1 L929.0 250.0 L931.0 250.0 L933.0 250.0 L934.9 249.9 L936.9 249.9 L938.9 249.9 L940.8 249.9 L942.8 249.9 L944.8 249.9 L946.7 249.9 L948.7 249.9 L950.7 249.9 L952.6 249.9 L954.6 249.9 L956.6 249.9 L958.5 249.9 L960.5 249.9 L962.5 250.0 L964.4 250.0 L966.4 250.0 L968.4 250.0 L970.4 250.0 L972.3 250.0 L974.3 250.0 L976.3 250.1 L978.2 250.1 L980.2 250.1 L982.2 250.1 L984.1 250.1 L986.1 250.1 L988.1 250.1 L990.0 250.1 L992.0 250.0" fill="none" stroke="#5be49b" stroke-width="2.4" filter="url(#glow)"/>
+</svg>
