@@ -9,12 +9,37 @@ I build agent infrastructure: deploy gates, RL environments and evals. Electrica
 
 ### Things I've built
 
-- **[Tidegate](https://github.com/akshit9162/tidegate)**: a deploy gate for AI agents. Every deploy replays real inputs on the new and the live version, and it goes live only if it does no worse. **12 versions** of my PR agent deployed through it. On [npm](https://www.npmjs.com/package/tidegate).
-- **[skillscout](https://github.com/akshit9162/skillscout)**: a weekly index of **32,895 agent skills**, scored on your machine for each kind of work, scanned before install.
-- **[gst-env](https://github.com/akshit9162/gst-env-core)**: an RL environment for India's GSTR-3B tax filing, graded on the outcome. Doing nothing or guessing scores **0**; the best open-weight model passes **53%**.
-- **[Rayo](https://github.com/akshit9162/rayo)**: a search engine for the open agentic web. It crawls **294 agent networks** daily and ranks them on evidence.
-- **[logkv](https://github.com/akshit9162/logkv)** and **[raftkv](https://github.com/akshit9162/raftkv)**: a crash-safe key-value store in C++20, and Raft from scratch in Go. **0 acknowledged writes lost** under `kill -9` in both.
-- **[fourtheye](https://github.com/akshit9162/fourtheye)**: listeners for AI agents. It watches email, GitHub, feeds and APIs and wakes the agent when something it cares about happens.
+<a href="https://github.com/akshit9162/tidegate"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tidegate-dark.svg">
+  <img alt="Tidegate: a deploy gate for AI agents. 12 versions of my PR agent deployed through it; each goes live only if it does no worse." src="assets/tidegate-light.svg" width="100%">
+</picture></a>
+
+<a href="https://github.com/akshit9162/skillscout"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skillscout-dark.svg">
+  <img alt="skillscout: a weekly index of 32,895 agent skills, scored on your machine and scanned before install." src="assets/skillscout-light.svg" width="100%">
+</picture></a>
+
+<a href="https://github.com/akshit9162/gst-env-core"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/gst-env-dark.svg">
+  <img alt="gst-env: an RL environment for GSTR-3B tax filing. Doing nothing or guessing scores 0%; the best open-weight model passes 53%." src="assets/gst-env-light.svg" width="100%">
+</picture></a>
+
+<a href="https://github.com/akshit9162/rayo"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rayo-dark.svg">
+  <img alt="Rayo: a search engine for the open agentic web. It crawls 294 agent networks daily and ranks them on evidence." src="assets/rayo-light.svg" width="100%">
+</picture></a>
+
+<a href="https://github.com/akshit9162/logkv"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/kv-dark.svg">
+  <img alt="logkv and raftkv: a crash-safe key-value store in C++20 and Raft from scratch in Go. 0 acknowledged writes lost under kill -9." src="assets/kv-light.svg" width="100%">
+</picture></a>
+
+<a href="https://github.com/akshit9162/fourtheye"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fourtheye-dark.svg">
+  <img alt="fourtheye: listeners for AI agents with zero required dependencies. It watches email, GitHub, feeds and APIs and wakes the agent." src="assets/fourtheye-light.svg" width="100%">
+</picture></a>
+
+raftkv, the Raft half of the logkv card, is at [akshit9162/raftkv](https://github.com/akshit9162/raftkv). Every image here is drawn by [`build.py`](build.py).
 
 ### Merged upstream
 
