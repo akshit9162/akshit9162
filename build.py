@@ -1,24 +1,27 @@
-"""Draw every image on github.com/akshit9162, once for each GitHub theme.
+"""Draw every image on github.com/akshit9162 and write README.md, from profile.json.
 
-The type is Geist and Geist Mono (SIL OFL 1.1, fonts/OFL.txt), subset and embedded in each
-SVG so it renders the same everywhere. The art is oscilloscope traces: every card draws its
-project's measured number as a signal. The footer is a scope that writes my name in
-single-stroke Hershey type.
+Cards are black panels with a lit top edge (one file, the same on both GitHub themes); each
+holds a softly lit picture with the project's real terminal output on it. The hero, the
+link chips, the headings and the footer have a dark and a light version.
+
+Type: Geist and Geist Mono (SIL OFL 1.1, fonts/OFL.txt), subset and embedded in each SVG.
+The footer is a scope that writes my name in single-stroke Hershey type.
 
     pip install fonttools brotli Hershey-Fonts
-    python3 build.py                 # writes assets/<name>-{dark,light}.svg
-    python3 build.py tidegate rayo   # only some of them
+    python3 build.py                 # every image and README.md
+    python3 build.py tidegate hero   # only some images (README.md is always written)
 
-Every number on a card is a measured number; change it here and nowhere else.
+Wording, versions and the merged-upstream list live in profile.json; refresh.py updates
+the versions and the list, and the daily workflow runs both.
 """
 from __future__ import annotations
 
 import base64
 import io
-import random
+import json
 import sys
 from functools import lru_cache
-from math import cos, exp, pi, sin
+from math import cos, exp
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -29,28 +32,34 @@ from HersheyFonts import HersheyFonts
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "assets"
+DATA = json.loads((ROOT / "profile.json").read_text())
 FONTS = {"sans": ROOT / "fonts" / "Geist-VF.ttf", "mono": ROOT / "fonts" / "GeistMono-VF.ttf"}
 
-# GitHub's own surfaces, so the cards sit on the page instead of on top of it.
+# Card surfaces are the same on both themes; the page around them follows GitHub's.
+CARD = dict(bg="#0a0a0b", line="rgba(214,235,253,0.19)", ink="#f0f0f0", soft="#a1a4a5",
+            faint="#6c6c6c", frag="#151618", frag_line="rgba(255,255,255,0.12)")
 THEMES = {
-    "dark": dict(bg="#0d1117", surface="#151b23", panel="#0b0f14", line="#262d36", grid="#17202a",
-                 grid2="#1f2a36", ink="#f0f6fc", muted="#9198a1", faint="#5c6570",
-                 sig="#5be49b", sig_dim="#2f7a55", amber="#ffb347", glow=True),
-    "light": dict(bg="#ffffff", surface="#f6f8fa", panel="#ffffff", line="#d1d9e0", grid="#eef1f4",
-                  grid2="#e1e6eb", ink="#1f2328", muted="#59636e", faint="#8c959f",
-                  sig="#1a7f37", sig_dim="#8fc9a0", amber="#b35900", glow=False),
+    "dark": dict(ink="#f0f6fc", soft="#9198a1", head_a="#ffffff", head_b="#ffffff", head_b_op=0.5,
+                 chip_bg="rgba(255,255,255,0.05)", chip_line="rgba(255,255,255,0.2)"),
+    "light": dict(ink="#1f2328", soft="#59636e", head_a="#1f2328", head_b="#1f2328", head_b_op=0.55,
+                  chip_bg="#f6f8fa", chip_line="#d1d9e0"),
 }
-
-GLOW = ('<filter id="glow" x="-10%" y="-40%" width="120%" height="180%">'
-        '<feGaussianBlur stdDeviation="2" result="b"/>'
-        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+# Lit grounds for the pictures: light enough to be the brightest thing on a dark card.
+PANELS = {
+    "sky": dict(bg="#c6d3df", surface="#d6e0e9", accent="#7f9fbd"),
+    "sage": dict(bg="#cdd6c6", surface="#dce3d6", accent="#6c8e63"),
+    "sand": dict(bg="#d9ccb7", surface="#e9e0d2", accent="#a8794a"),
+}
+TERM = dict(cmd="#f0f0f0", out="#a1a4a5", prompt="#6c6c6c", bright="#ffffff", coral="#ff8a7a")
 
 
 # --------------------------------------------------------------------------- type
 
 @lru_cache(None)
 def static_font(family: str, weight: int) -> TTFont:
-    return instancer.instantiateVariableFont(TTFont(FONTS[family]), {"wght": weight}, inplace=False)
+    f = instancer.instantiateVariableFont(TTFont(FONTS[family]), {"wght": weight}, inplace=False)
+    f.recalcTimestamp = False  # same bytes on every build, so the daily job only commits real changes
+    return f
 
 
 @lru_cache(None)
@@ -58,19 +67,19 @@ def advance(family: str, weight: int, ch: str) -> float:
     f = static_font(family, weight)
     gid = f.getBestCmap().get(ord(ch))
     if gid is None:
-        return 0.5
+        return 0.6
     return f["hmtx"][gid][0] / f["head"].unitsPerEm
 
 
-def measure(text: str, family: str, weight: int, size: float) -> float:
-    return sum(advance(family, weight, c) for c in text) * size
+def measure(text: str, family: str, weight: int, size: float, track: float = 0) -> float:
+    return sum(advance(family, weight, c) for c in text) * size + track * size * len(text)
 
 
-def wrap(text: str, family: str, weight: int, size: float, width: float) -> list[str]:
+def _greedy(text, family, weight, size, width, track):
     lines, cur = [], ""
     for word in text.split():
         trial = f"{cur} {word}".strip()
-        if cur and measure(trial, family, weight, size) > width:
+        if cur and measure(trial, family, weight, size, track) > width:
             lines.append(cur)
             cur = word
         else:
@@ -78,11 +87,24 @@ def wrap(text: str, family: str, weight: int, size: float, width: float) -> list
     return lines + [cur] if cur else lines
 
 
+def wrap(text, family, weight, size, width, track=0.0) -> list[str]:
+    """Wrap to `width`, then narrow it while the line count holds, so lines come out even."""
+    lines = _greedy(text, family, weight, size, width, track)
+    lo, hi = width * 0.5, width
+    for _ in range(14):
+        mid = (lo + hi) / 2
+        if len(_greedy(text, family, weight, size, mid, track)) == len(lines):
+            hi = mid
+        else:
+            lo = mid
+    return _greedy(text, family, weight, size, hi, track)
+
+
 def woff2_b64(family: str, weight: int, chars: str) -> str:
     buf = io.BytesIO()
     static_font(family, weight).save(buf)
     buf.seek(0)
-    f = TTFont(buf)
+    f = TTFont(buf, recalcTimestamp=False)
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["kern", "liga"]
@@ -96,39 +118,34 @@ def woff2_b64(family: str, weight: int, chars: str) -> str:
 
 
 class Svg:
-    def __init__(self, w: int, h: int, t: dict, label: str):
-        self.w, self.h, self.t, self.label = w, h, t, label
+    def __init__(self, w: int, h: int, label: str):
+        self.w, self.h, self.label = w, h, label
         self.parts: list[str] = []
+        self.defs: list[str] = []
         self.css: list[str] = []
         self.used: dict[tuple[str, int], set[str]] = {}
 
     def add(self, s: str) -> None:
         self.parts.append(s)
 
-    def text(self, x, y, s, size, fill, family="sans", weight=400, anchor="start", cls="", extra=""):
+    def text(self, x, y, s, size, fill, family="sans", weight=400, anchor="start", track=0.0, extra=""):
         self.used.setdefault((family, weight), set()).update(s)
         a = f' text-anchor="{anchor}"' if anchor != "start" else ""
-        c = f' class="{cls}"' if cls else ""
+        ls = f' letter-spacing="{track}em"' if track else ""
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}{weight}" font-size="{size}" '
-                 f'fill="{fill}"{a}{c}{extra}>{escape(s)}</text>')
-        return measure(s, family, weight, size)
+                 f'fill="{fill}"{a}{ls}{extra} xml:space="preserve">{escape(s)}</text>')
+        return measure(s, family, weight, size, track)
 
     def render(self) -> str:
         faces = "".join(
             f'@font-face{{font-family:"{fam}{wt}";src:url(data:font/woff2;base64,'
             f'{woff2_b64(fam, wt, "".join(sorted(ch)))}) format("woff2")}}'
             for (fam, wt), ch in sorted(self.used.items()))
-        css = f"""{faces}
-.draw{{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .2s ease-out forwards}}
-@keyframes draw{{to{{stroke-dashoffset:0}}}}
-.late{{opacity:0;animation:late .6s 2s forwards}}
-@keyframes late{{to{{opacity:1}}}}
-{''.join(self.css)}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.draw,.loop{{stroke-dashoffset:0}}.late{{opacity:1}}}}"""
-        lab = escape(self.label, {'"': "&quot;"})
+        css = faces + "".join(self.css)
+        lab = attr(self.label)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
                 f'viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{lab}">\n'
-                f'<defs>{GLOW if self.t["glow"] else ""}</defs><style>{css}</style>\n'
+                f'<defs>{"".join(self.defs)}</defs><style>{css}</style>\n'
                 + "\n".join(self.parts) + "\n</svg>\n")
 
 
@@ -136,238 +153,187 @@ def poly(pts) -> str:
     return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
 
 
-def glow(t) -> str:
-    return ' filter="url(#glow)"' if t["glow"] else ""
-
-
-def graticule(svg: Svg, x0, y0, x1, y1, cols=10, rows=4, ticks=True) -> None:
-    t = svg.t
-    svg.add(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="10" fill="{t["panel"]}" stroke="{t["line"]}"/>')
-    for i in range(1, cols):
-        x = x0 + i * (x1 - x0) / cols
-        svg.add(f'<line x1="{x:.1f}" y1="{y0 + 1}" x2="{x:.1f}" y2="{y1 - 1}" stroke="{t["grid"]}"/>')
-    for j in range(1, rows):
-        y = y0 + j * (y1 - y0) / rows
-        svg.add(f'<line x1="{x0 + 1}" y1="{y:.1f}" x2="{x1 - 1}" y2="{y:.1f}" stroke="{t["grid"]}"/>')
-    if ticks:
-        cy = y0 + (y1 - y0) / 2
-        for k in range(1, cols * 5):
-            x = x0 + k * (x1 - x0) / (cols * 5)
-            svg.add(f'<line x1="{x:.1f}" y1="{cy - 2.5:.1f}" x2="{x:.1f}" y2="{cy + 2.5:.1f}" stroke="{t["grid2"]}"/>')
-
-
-def readout(svg: Svg, x, y, s) -> None:
-    svg.text(x, y, s, 10.5, svg.t["faint"], "mono", 500, extra=' letter-spacing="0.6"')
-
-
-def two_tone(svg: Svg, x, y, a: str, b: str, size: float, width: float, gap=1.12) -> float:
-    """Headline: first part in ink, second in muted; returns the y of the next line."""
-    t = svg.t
-    for part, fill in ((a, t["ink"]), (b, t["muted"])):
-        for line in wrap(part, "sans", 600, size, width):
-            svg.text(x, y, line, size, fill, "sans", 600, extra=' letter-spacing="-0.02em"')
-            y += size * gap
-    return y
-
-
-def para(svg: Svg, x, y, s, size, width, lh=1.5) -> float:
-    for line in wrap(s, "sans", 400, size, width):
-        svg.text(x, y, line, size, svg.t["muted"], "sans", 400)
+def heading_lines(svg: Svg, x, y, lines, size, theme, lh=1.12, gid="hg"):
+    """Resend-style heading: tight tracking, filled from full ink to a softer tone."""
+    t = theme
+    svg.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">'
+                    f'<stop offset="0.3" stop-color="{t["head_a"]}"/>'
+                    f'<stop offset="1" stop-color="{t["head_b"]}" stop-opacity="{t["head_b_op"]}"/></linearGradient>')
+    for line in lines:
+        svg.text(x, y, line, size, f"url(#{gid})", "sans", 400, track=-0.05)
         y += size * lh
     return y
 
 
-def card_frame(svg: Svg, m=8):
-    t = svg.t
-    svg.add(f'<rect x="{m}" y="{m}" width="{svg.w - 2 * m}" height="{svg.h - 2 * m}" rx="16" '
-            f'fill="{t["surface"]}" stroke="{t["line"]}"/>')
-    return m, m, svg.w - m, svg.h - m
+# --------------------------------------------------------------------------- page pieces (themed)
 
-
-def card_top(svg: Svg, x, y, name, where, right) -> None:
-    t = svg.t
-    svg.add(f'<circle cx="{x + 5}" cy="{y - 5.5}" r="5" fill="{t["sig"]}"{glow(t)}/>')
-    svg.text(x + 18, y, name, 17, t["ink"], "sans", 600)
-    svg.text(right, y, where, 12, t["faint"], "mono", 400, anchor="end")
-
-
-def proof(svg: Svg, x, y, big, unit) -> None:
-    t = svg.t
-    w = svg.text(x, y, big, 44, t["sig"], "sans", 600, cls="late", extra=' letter-spacing="-0.03em"')
-    svg.text(x + w + 12, y - 4, unit, 14, t["muted"], "sans", 500, cls="late")
-
-
-# --------------------------------------------------------------------------- art (one signal per project)
-
-def art_staircase(svg, x0, y0, x1, y1):
-    """Tidegate: the live score over 12 deploys. A deploy goes live only if it does no worse,
-    so the trace never steps down."""
-    t = svg.t
-    levels = [.15, .15, .24, .3, .3, .38, .45, .45, .53, .6, .66, .74]
-    sx = lambda f: x0 + (x1 - x0) * f
-    sy = lambda f: y1 - (y1 - y0) * f
-    pts, marks = [], []
-    for i, lv in enumerate(levels):
-        a, b = sx(.04 + i * .077), sx(.04 + (i + 1) * .077)
-        if pts:
-            pts.append((a, sy(lv)))
-        pts += [(a, sy(lv)), (b, sy(lv))]
-        marks.append(f'<circle class="late" cx="{a:.1f}" cy="{sy(lv):.1f}" r="3" fill="{t["amber"]}"/>')
-    svg.add(f'<line x1="{sx(0):.1f}" y1="{sy(.15):.1f}" x2="{sx(1):.1f}" y2="{sy(.15):.1f}" stroke="{t["faint"]}" stroke-dasharray="3 5"/>')
-    svg.add(f'<path class="draw" pathLength="1" d="{poly(pts)}" fill="none" stroke="{t["sig"]}" stroke-width="2.2" '
-            f'stroke-linejoin="round"{glow(t)}/>')
-    svg.add("".join(marks))
-
-
-def art_spectrum(svg, x0, y0, x1, y1):
-    t = svg.t
-    rnd = random.Random(7)
-    n = 44
-    for i in range(n):
-        x = x0 + (x1 - x0) * (.04 + i * .92 / n)
-        h = .1 + .78 * (rnd.random() ** 1.6) * (1 - .5 * i / n)
-        svg.add(f'<path class="draw" pathLength="1" style="animation-delay:{.2 + i * .03:.2f}s" '
-                f'd="M{x:.1f} {y1 - 8} L{x:.1f} {y1 - 8 - (y1 - y0 - 14) * h:.1f}" stroke="{t["sig"]}" stroke-width="3.4" '
-                f'stroke-linecap="round"{glow(t)}/>')
-
-
-def art_passrate(svg, x0, y0, x1, y1):
-    t = svg.t
-    rows = [("do nothing", 0.0, "0%"), ("guess", 0.0, "0%"), ("best open-weight model", .53, "53%")]
-    step = (y1 - y0) / 3
-    for i, (lab, v, txt) in enumerate(rows):
-        y = y0 + step * i + step * .38
-        svg.text(x0 + 16, y, lab, 12, t["muted"], "mono", 400)
-        bx0, bx1 = x0 + 16, x0 + 16 + (x1 - x0 - 90) * v
-        if v:
-            svg.add(f'<path class="draw" pathLength="1" style="animation-delay:{.3 + i * .3:.1f}s" '
-                    f'd="M{bx0} {y + 14} L{bx1:.1f} {y + 14}" stroke="{t["sig"]}" stroke-width="8" stroke-linecap="round"{glow(t)}/>')
-        else:
-            svg.add(f'<circle cx="{bx0 + 4}" cy="{y + 14}" r="4" fill="{t["faint"]}"/>')
-        svg.text((bx1 if v else bx0) + 16, y + 18, txt, 12, t["ink"], "mono", 500, cls="late")
-
-
-def art_radar(svg, x0, y0, x1, y1):
-    t = svg.t
-    rnd = random.Random(294)
-    cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (y1 - y0) / 2 - 8
-    for k in (1, 2, 3):
-        svg.add(f'<circle cx="{cx}" cy="{cy}" r="{r * k / 3:.1f}" fill="none" stroke="{t["grid2"]}"/>')
-    dots = []
-    for _ in range(294):  # one blip per agent network crawled
-        a, d = rnd.random() * 2 * pi, r * (rnd.random() ** .55)
-        dots.append(f'<circle cx="{cx + d * cos(a):.1f}" cy="{cy + d * sin(a):.1f}" r="1.3"/>')
-    svg.add(f'<g fill="{t["sig"]}"{glow(t)}>{"".join(dots)}</g>')
-    svg.css.append(".sweep{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}")
-    svg.add(f'<g class="sweep" style="transform-origin:{cx}px {cy}px"><line x1="{cx}" y1="{cy}" x2="{cx + r}" y2="{cy}" '
-            f'stroke="{t["amber"]}" stroke-width="1.8"/></g>')
-
-
-def art_kills(svg, x0, y0, x1, y1):
-    t = svg.t
-    for k in (.17, .36, .52, .71, .86):
-        x = x0 + (x1 - x0) * k
-        svg.add(f'<line class="late" x1="{x:.1f}" y1="{y0 + 20}" x2="{x:.1f}" y2="{y1 - 4}" stroke="{t["amber"]}" stroke-dasharray="2 4"/>')
-        svg.text(x + 4, y0 + 14, "kill -9", 10, t["amber"], "mono", 500, cls="late")
-    pts = [(x0 + 10 + (x1 - x0 - 20) * f, y1 - 12 - (y1 - y0 - 44) * f) for f in [i / 100 for i in range(101)]]
-    svg.add(f'<path class="draw" pathLength="1" d="{poly(pts)}" fill="none" stroke="{t["sig"]}" stroke-width="2.2"{glow(t)}/>')
-
-
-def art_events(svg, x0, y0, x1, y1):
-    t = svg.t
-    rnd = random.Random(4)
-    trig = .5
-    spikes = {38: .6, 91: .47, 140: .66, 176: .28, 205: .52}
-    sx = lambda f: x0 + 8 + (x1 - x0 - 16) * f
-    sy = lambda f: y1 - 6 - (y1 - y0 - 20) * f
-    pts = []
-    for i in range(241):
-        v = .14 + .05 * (rnd.random() - .5) + sum(h * exp(-((i - c) / 2.2) ** 2) for c, h in spikes.items())
-        pts.append((sx(i / 240), sy(v)))
-    svg.add(f'<line x1="{sx(0):.1f}" y1="{sy(trig):.1f}" x2="{sx(1):.1f}" y2="{sy(trig):.1f}" stroke="{t["amber"]}" stroke-dasharray="4 5"/>')
-    svg.add(f'<path class="draw" pathLength="1" d="{poly(pts)}" fill="none" stroke="{t["sig"]}" stroke-width="1.7"{glow(t)}/>')
-    for c, h in spikes.items():
-        if .14 + h > trig:
-            svg.add(f'<circle class="late" cx="{sx(c / 240):.1f}" cy="{sy(.14 + h) - 9:.1f}" r="3.5" fill="{t["amber"]}"/>')
-
-
-# --------------------------------------------------------------------------- pieces
-
-def hero(t):
-    svg = Svg(1000, 372, t, "Agents change every day. Mine ship with proof. I build the tools that make AI agents "
-                            "safe to change. Below, an oscilloscope trace steps up, rings and settles.")
-    y = two_tone(svg, 0, 52, "Agents change every day.", "Mine ship with proof.", 52, 980, 1.1)
-    svg.text(0, y + 2, "I build the tools that make AI agents safe to change.", 18, t["ink"], "sans", 400)
-    x0, y0, x1, y1 = 0, 200, 1000, 368
-    graticule(svg, x0, y0, x1, y1, 20, 4)
-    readout(svg, 14, y0 + 18, "CH1  DEPLOY      M 5ms      TRIG  RISE")
-    step_at = x0 + .55 * (x1 - x0)
-    low, high = y1 - 24, y0 + 50
-    pts = []
-    for i in range(501):
-        x = x0 + 8 + (x1 - x0 - 16) * i / 500
-        u = (x - step_at) / 30
-        pts.append((x, low if u < 0 else high + (low - high) * exp(-0.5 * u) * cos(2.6 * u)))
-    svg.css.append(".loop{stroke-dasharray:1;stroke-dashoffset:1;animation:loop 7s linear infinite}"
-                   "@keyframes loop{0%{stroke-dashoffset:1;opacity:1}35%,92%{stroke-dashoffset:0;opacity:1}"
-                   "100%{stroke-dashoffset:0;opacity:0}}")
-    svg.add(f'<path class="loop" pathLength="1" d="{poly(pts)}" fill="none" stroke="{t["sig"]}" stroke-width="2.4"{glow(t)}/>')
+def hero(theme):
+    t = THEMES[theme]
+    h = DATA["hero"]
+    svg = Svg(1000, 250, f'{h["headline"]} {h["line"]}')
+    lines = wrap(h["headline"], "sans", 400, 72, 960, -0.05)
+    y = heading_lines(svg, 0, 92, lines, 72, t, 1.02)
+    svg.text(0, y + 22, h["line"], 20, t["soft"], "sans", 400)
     return svg.render()
 
 
-def chip(label: str, glyph: str):
-    def f(t):
-        w = int(measure(label, "sans", 500, 15) + 62)
-        svg = Svg(w, 48, t, label)
-        svg.add(f'<rect x="4" y="4" width="{w - 8}" height="40" rx="20" fill="{t["surface"]}" stroke="{t["line"]}"/>')
-        if glyph == "scope":
-            svg.add(f'<path d="M18 28 L22 28 L24 18 L27 33 L30 23 L35 23" fill="none" stroke="{t["sig"]}" '
-                    f'stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>')
-        else:
-            svg.text(27, 29.5, glyph, 14, t["sig"], "mono", 600, anchor="middle")
-        svg.text(44, 29.5, label, 15, t["ink"], "sans", 500)
+def chip(link):
+    def f(theme):
+        t = THEMES[theme]
+        w = int(measure(link["label"], "sans", 500, 15) + 40)
+        svg = Svg(w, 48, link["alt"])
+        svg.add(f'<rect x="0.5" y="4.5" width="{w - 1}" height="39" rx="12" fill="{t["chip_bg"]}" stroke="{t["chip_line"]}"/>')
+        svg.text(20, 29, link["label"], 15, t["ink"], "sans", 500)
         return svg.render()
     return f
 
 
 def heading(a: str, b: str):
-    def f(t):
-        svg = Svg(1000, 112, t, f"{a} {b}")
-        two_tone(svg, 0, 54, a, b, 36, 1000, 1.18)
+    def f(theme):
+        t = THEMES[theme]
+        svg = Svg(1000, 120, f"{a} {b}")
+        svg.text(0, 50, a, 40, t["ink"], "sans", 400, track=-0.05)
+        svg.text(0, 96, b, 40, t["soft"], "sans", 400, track=-0.05)
         return svg.render()
     return f
 
 
-def full_card(name, where, head_a, head_b, blurb, big, unit, read, art, label):
-    def f(t):
-        svg = Svg(1000, 340, t, label)
-        x0, y0, x1, y1 = card_frame(svg)
-        card_top(svg, x0 + 32, y0 + 46, name, where, x1 - 32)
-        y = two_tone(svg, x0 + 32, y0 + 106, head_a, head_b, 34, 400, 1.14)
-        para(svg, x0 + 32, y + 6, blurb, 15, 380)
-        proof(svg, x0 + 32, y1 - 32, big, unit)
-        gx0, gy0, gx1, gy1 = x0 + 460, y0 + 70, x1 - 32, y1 - 32
-        graticule(svg, gx0, gy0, gx1, gy1)
-        readout(svg, gx0 + 12, gy0 + 18, read)
-        art(svg, gx0, gy0 + 26, gx1, gy1)
-        return svg.render()
-    return f
+# --------------------------------------------------------------------------- project cards (one file each)
+
+def lit_panel(svg: Svg, pid: str, x0, y0, x1, y1, r, palette):
+    p = PANELS[palette]
+    w, h = x1 - x0, y1 - y0
+    svg.defs.append(
+        f'<clipPath id="{pid}c"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="{r}"/></clipPath>'
+        f'<radialGradient id="{pid}a" cx="0.25" cy="0.2" r="0.8"><stop offset="0" stop-color="{p["surface"]}"/>'
+        f'<stop offset="1" stop-color="{p["surface"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="{pid}b" cx="0.85" cy="0.9" r="0.7"><stop offset="0" stop-color="{p["accent"]}" stop-opacity="0.55"/>'
+        f'<stop offset="1" stop-color="{p["accent"]}" stop-opacity="0"/></radialGradient>'
+        f'<filter id="{pid}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" '
+        f'numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.07 0"/></filter>')
+    svg.add(f'<g clip-path="url(#{pid}c)"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{p["bg"]}"/>'
+            f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#{pid}a)"/>'
+            f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#{pid}b)"/>'
+            f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" filter="url(#{pid}n)"/></g>')
 
 
-def half_card(name, where, head_a, head_b, blurb, big, unit, read, art, label):
-    def f(t):
-        svg = Svg(500, 530, t, label)
-        x0, y0, x1, y1 = card_frame(svg)
-        gx0, gy0, gx1, gy1 = x0 + 24, y0 + 24, x1 - 24, y0 + 214
-        graticule(svg, gx0, gy0, gx1, gy1, 8, 4)
-        readout(svg, gx0 + 12, gy0 + 18, read)
-        art(svg, gx0, gy0 + 26, gx1, gy1)
-        card_top(svg, x0 + 28, gy1 + 46, name, where, x1 - 28)
-        y = two_tone(svg, x0 + 28, gy1 + 96, head_a, head_b, 27, 420, 1.16)
-        para(svg, x0 + 28, y + 4, blurb, 14, 420)
-        proof(svg, x0 + 28, y1 - 30, big, unit)
-        return svg.render()
-    return f
+def terminal(svg: Svg, pid: str, frag, x0, y0, x1, y1, fx, fy):
+    """The product's real output in a dark window that sits inside the lit panel. Long lines
+    wrap the way a terminal wraps them; if the window is taller than the panel, the panel's
+    bottom edge cuts it and the cut fades into the ground."""
+    lines, acc, loop = frag["lines"], frag.get("accent"), frag.get("loop", False)
+    hot = TERM[frag.get("accent_colour", "bright")]
+    lh, size, pad = 21, 12.5, 18
+    fw = (x1 - x0) - 2 * (fx - x0)
+    cols = int((fw - 2 * pad) / measure("0", "mono", 400, size))
+    rows: list[tuple[int, str]] = []   # (source line, text)
+    for i, line in enumerate(lines):
+        lead = len(line) - len(line.lstrip(" "))
+        indent = " " * (lead + 2)
+        cur = " " * lead
+        for word in line.lstrip(" ").split(" "):
+            while len(word) > cols - len(indent):           # a URL longer than a row
+                room = cols - len(cur) - (1 if cur.strip() else 0)
+                if room < 8:
+                    rows.append((i, cur)); cur = indent; continue
+                cur = (f"{cur} " if cur.strip() else cur) + word[:room]
+                rows.append((i, cur)); cur = indent; word = word[room:]
+            trial = (f"{cur} {word}" if cur.strip() else cur + word)
+            if cur.strip() and len(trial) > cols:
+                rows.append((i, cur))
+                cur = indent + word
+            else:
+                cur = trial
+        rows.append((i, cur))
+    fh = 44 + lh * len(rows) + 14
+    cut = fy + fh > y1 - 24
+    if cut:
+        svg.defs.append(
+            f'<linearGradient id="{pid}fb" x1="0" y1="0" x2="0" y2="1"><stop offset="{1 - 56 / (y1 - fy):.3f}" stop-color="#fff"/>'
+            f'<stop offset="1" stop-color="#000"/></linearGradient>'
+            f'<mask id="{pid}mb" maskUnits="userSpaceOnUse" x="{x0}" y="{fy}" width="{x1 - x0}" height="{y1 - fy}">'
+            f'<rect x="{x0}" y="{fy}" width="{x1 - x0}" height="{y1 - fy}" fill="url(#{pid}fb)"/></mask>')
+        svg.add(f'<g mask="url(#{pid}mb)">')
+    svg.add(f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="12" fill="{CARD["frag"]}" stroke="{CARD["frag_line"]}"/>')
+    for k in range(3):
+        svg.add(f'<circle cx="{fx + pad + k * 14}" cy="{fy + 19}" r="4" fill="none" stroke="{CARD["faint"]}"/>')
+    if loop:
+        svg.css.append(".ev{opacity:0;animation:ev 3.4s cubic-bezier(.22,1,.36,1) 2 forwards}"
+                       "@keyframes ev{0%{opacity:0}14%,100%{opacity:1}}"
+                       "@media (prefers-reduced-motion:reduce){.ev{animation:none;opacity:1}}")
+    y = fy + 50
+    seen = set()
+    for i, text in rows:
+        first = i not in seen
+        seen.add(i)
+        cls = f' class="ev" style="animation-delay:{0.4 + (i - 2) * 0.5:.1f}s"' if loop and i >= 2 else ""
+        tx = fx + pad
+        if first and lines[i].startswith("$ "):
+            svg.text(tx, y, "$", size, TERM["prompt"], "mono", 400)
+            svg.text(tx + measure("$ ", "mono", 400, size), y, text[2:], size, TERM["cmd"], "mono", 400)
+        else:
+            colour = hot if i == acc else (TERM["cmd"] if lines[i].startswith("$ ") else TERM["out"])
+            svg.text(tx, y, text, size, colour, "mono", 400, extra=cls)
+        y += lh
+    if cut:
+        svg.add("</g>")
+
+
+def card_text(svg: Svg, p, x, y, width, tag_size, reg_right):
+    c = CARD
+    svg.text(x, y, p["name"], 20, c["ink"], "sans", 500)
+    reg = p["registry"]
+    label = f'{reg["type"]} {reg["version"]}' if reg["type"] in ("npm", "pypi") else reg["label"]
+    svg.text(reg_right, y, label, 13, c["faint"], "mono", 400, anchor="end")
+    theme = dict(head_a="#ffffff", head_b="#ffffff", head_b_op=0.5)
+    y = heading_lines(svg, x, y + tag_size + 30, wrap(p["tagline"], "sans", 400, tag_size, width, -0.05),
+                      tag_size, theme, 1.1, gid=f'{p["id"]}g')
+    desc = wrap(p["description"], "sans", 400, 16, width)
+    if len(desc) > 2:
+        raise SystemExit(f'{p["id"]}: description wraps to {len(desc)} lines; keep it to two')
+    y += 4
+    for line in desc:
+        svg.text(x, y, line, 16, c["soft"], "sans", 400)
+        y += 24
+    return y
+
+
+def card_frame(svg: Svg):
+    c = CARD
+    w, h = svg.w, svg.h
+    svg.defs.append('<linearGradient id="lit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f8f8f" stop-opacity="0"/>'
+                    '<stop offset="0.5" stop-color="#8f8f8f" stop-opacity="0.67"/><stop offset="1" stop-color="#8f8f8f" stop-opacity="0"/></linearGradient>'
+                    '<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#505050" stop-opacity="0.15"/>'
+                    '<stop offset="0.7" stop-color="#000" stop-opacity="0"/></linearGradient>')
+    svg.add(f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="24" fill="{c["bg"]}" stroke="{c["line"]}"/>')
+    svg.add(f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="24" fill="url(#sheen)"/>')
+    svg.add(f'<rect x="{w * 0.2:.0f}" y="0" width="{w * 0.6:.0f}" height="1" fill="url(#lit)"/>')
+
+
+def alt_for(p) -> str:
+    return f'{p["name"]}: {p["tagline"]} {p["description"]}'
+
+
+# size: canvas, text block (x, y, width, tagline size, version label right edge), picture panel, terminal inset
+LAYOUT = {
+    "full": dict(w=1000, h=400, text=(40, 64, 340, 38, 410), panel=(440, 8, 992, 392), inset=(32, 36)),
+    "half": dict(w=500, h=560, text=(32, 56, 436, 30, 468), panel=(8, 252, 492, 552), inset=(24, 28)),
+}
+
+
+def card(p) -> str:
+    L = LAYOUT[p["size"]]
+    svg = Svg(L["w"], L["h"], alt_for(p))
+    card_frame(svg)
+    card_text(svg, p, *L["text"])
+    x0, y0, x1, y1 = L["panel"]
+    lit_panel(svg, p["id"], x0, y0, x1, y1, 16, p["panel"])
+    svg.add(f'<g clip-path="url(#{p["id"]}c)">')
+    terminal(svg, p["id"], p["fragment"], x0, y0, x1, y1, x0 + L["inset"][0], y0 + L["inset"][1])
+    svg.add("</g>")
+    svg.add(f'<rect x="{x0 + 0.5}" y="{y0 + 0.5}" width="{x1 - x0 - 1}" height="{y1 - y0 - 1}" rx="16" '
+            f'fill="none" stroke="rgba(255,255,255,0.18)"/>')
+    return svg.render()
 
 
 # --------------------------------------------------------------------------- footer: the scope that writes the name
@@ -392,8 +358,8 @@ def hershey(text, font, height, x, baseline) -> str:
     return " ".join("M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in r) for r in runs)
 
 
-def footer(theme):
-    t = SCOPE["dark" if theme is THEMES["dark"] else "light"]
+def footer(theme: str):
+    t = SCOPE[theme]
     W, H, LOOP = 1000, 240, 12
     name = hershey("Akshit Gupta", "scripts", 74, 58, 118)
     tag = hershey("Built on a scope. Shipped with proof.", "futural", 17, 62, 150)
@@ -443,63 +409,104 @@ def footer(theme):
 """
 
 
+
 # --------------------------------------------------------------------------- the page
 
-IMAGES = {
+THEMED = {
     "hero": hero,
-    "link-site": chip("akshit9162.github.io", "scope"),
-    "link-x": chip("@aksh7ttt", "X"),
-    "link-linkedin": chip("LinkedIn", "in"),
-    "h-built": heading("Things I've built.", "Each with a number you can check."),
-    "tidegate": full_card(
-        "Tidegate", "npm · tidegate", "A deploy gate", "for AI agents.",
-        "Every deploy replays real inputs on the new and the live version. It goes live only if it does no worse.",
-        "12", "versions of my PR agent gated", "LIVE SCORE   DEPLOYS 12   TRIG NO-WORSE", art_staircase,
-        "Tidegate, a deploy gate for AI agents. Every deploy replays real inputs on the new and the live version "
-        "and goes live only if it does no worse. 12 versions of my PR agent went through it. The trace is the live "
-        "score as a staircase that never steps down."),
-    "skillscout": half_card(
-        "skillscout", "PyPI", "Agent skills,", "kept current.",
-        "A weekly index, scored on your machine for each kind of work and scanned before install.",
-        "32,895", "skills indexed", "SPECTRUM   BY KIND OF WORK", art_spectrum,
-        "skillscout keeps agent skills current: a weekly index of 32,895 skills, scored on your machine and "
-        "scanned before install. Drawn as a spectrum analyser."),
-    "gst-env": half_card(
-        "gst-env", "RL environment", "GST filing,", "graded on the outcome.",
-        "An RL environment for India's GSTR-3B return, with checks against reward hacking.",
-        "53%", "best open-weight model", "PASS RATE   GSTR-3B", art_passrate,
-        "gst-env, an RL environment for India's GSTR-3B tax filing graded on the outcome. Doing nothing scores "
-        "0 percent, guessing scores 0 percent, and the best open-weight model passes 53 percent."),
-    "rayo": half_card(
-        "Rayo", "agentic web", "Search for", "the agentic web.",
-        "It crawls agent links every day and ranks sites on evidence.",
-        "294", "networks crawled daily", "XY MODE   ONE BLIP PER NETWORK", art_radar,
-        "Rayo, a search engine for the open agentic web. It crawls 294 agent networks daily and ranks them on "
-        "evidence. Drawn as a radar with one blip per network."),
-    "kv": half_card(
-        "logkv + raftkv", "C++20 · Go", "Storage that", "survives kill -9.",
-        "A crash-safe key-value store in C++20, and Raft from scratch in Go.",
-        "0", "acknowledged writes lost", "ACKED WRITES   KILLS 5   LOSS 0", art_kills,
-        "logkv and raftkv: a crash-safe key-value store in C++20 and Raft from scratch in Go. Zero acknowledged "
-        "writes lost under kill -9; the write trace climbs straight through five kills."),
-    "fourtheye": full_card(
-        "fourtheye", "npm · MCP registry", "Wake the agent", "when it matters.",
-        "Listeners for AI agents. It watches email, GitHub, feeds and APIs, with limits and approvals before "
-        "anything runs.", "0", "required dependencies", "EVENTS   TRIG LEVEL   ACTION WAKE AGENT", art_events,
-        "fourtheye, listeners for AI agents with zero required dependencies. It watches email, GitHub, feeds and "
-        "APIs and wakes the agent when something crosses its trigger."),
+    **{l["id"]: chip(l) for l in DATA["links"]},
+    "h-built": heading("Things I've built.", "Each one is in use."),
     "h-upstream": heading("Merged upstream.", "Fixes the maintainers took."),
     "footer": footer,
 }
+CARDS = {p["id"]: p for p in DATA["projects"]}
+
+
+def attr(s: str) -> str:
+    return escape(s, {'"': "&quot;"})
+
+
+def picture(name: str, alt: str, attrs: str) -> str:
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+            f'<img src="assets/{name}-light.svg" {attrs} alt="{attr(alt)}"></picture>')
+
+
+def card_img(p, width: str) -> str:
+    return (f'<a href="https://github.com/{p["repo"]}"><img src="assets/{p["id"]}.svg" '
+            f'width="{width}" alt="{attr(alt_for(p))}"></a>')
+
+
+def upstream_md() -> list[str]:
+    up = DATA["upstream"]
+    groups: dict[str, list[str]] = {}
+    for key in up["merged"]:
+        repo, num = key.split("#")
+        note = up["notes"].get(key) or up["titles"].get(key) or f"#{num}"
+        groups.setdefault(repo, []).append(f"{note} ([#{num}](https://github.com/{repo}/pull/{num}))")
+    out = []
+    for repo, items in groups.items():
+        meta = up["repos"].get(repo, {})
+        name = f'[{meta.get("name", repo.split("/")[1])}](https://github.com/{repo})'
+        head = f'**{meta["org"]}** {name}' if "org" in meta else f"**{name}**"
+        first = items[0]
+        items[0] = first if first.startswith("`") else first[0].upper() + first[1:]
+        out.append(f"- {head}: {', '.join(items)}.")
+    return out
+
+
+def card_rows() -> list[str]:
+    rows, pair = [], []
+    for p in DATA["projects"]:
+        if p["size"] == "half":
+            pair.append(card_img(p, "49%"))
+            if len(pair) == 2:
+                rows.append("<p>" + "".join(pair) + "</p>")
+                pair = []
+        else:
+            rows.append(f"<p>{card_img(p, '100%')}</p>")
+    if pair:
+        rows.append("<p>" + "".join(pair) + "</p>")
+    return [r for row in rows for r in (row, "")]
+
+
+def readme() -> str:
+    h = DATA["hero"]
+    chips = "\n".join(f'<a href="{l["href"]}">{picture(l["id"], l["alt"], "height=\"48\"")}</a>' for l in DATA["links"])
+    parts = [
+        "<!-- Generated by build.py from profile.json; edit those, not this file. -->",
+        "",
+        f'<a href="https://akshit9162.github.io">{picture("hero", h["headline"] + " " + h["line"], "width=\"100%\"")}</a>',
+        "",
+        f"<p>\n{chips}\n</p>",
+        "",
+        DATA["intro"],
+        "",
+        picture("h-built", "Things I've built. Each one is in use.", 'width="100%"'),
+        "",
+        *card_rows(),
+        picture("h-upstream", "Merged upstream. Fixes the maintainers took.", 'width="100%"'),
+        "",
+        *upstream_md(),
+        "",
+        "<br>",
+        "",
+        picture("footer", "Akshit Gupta, written by an oscilloscope beam. Built on a scope. Shipped with proof.", 'width="100%"'),
+        "",
+    ]
+    return "\n".join(parts)
 
 
 def main(argv: list[str]) -> None:
-    names = argv or list(IMAGES)
+    names = argv or [*THEMED, *CARDS]
     OUT.mkdir(exist_ok=True)
     for n in names:
-        for theme_name, theme in THEMES.items():
-            (OUT / f"{n}-{theme_name}.svg").write_text(IMAGES[n](theme))
-    print("wrote", len(names) * 2, "files:", ", ".join(names))
+        if n in CARDS:
+            (OUT / f"{n}.svg").write_text(card(CARDS[n]))
+        else:
+            for th in THEMES:
+                (OUT / f"{n}-{th}.svg").write_text(THEMED[n](th))
+    (ROOT / "README.md").write_text(readme())
+    print("wrote", ", ".join(names), "and README.md")
 
 
 if __name__ == "__main__":

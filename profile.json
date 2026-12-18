@@ -1,0 +1,183 @@
+{
+  "hero": {
+    "headline": "Changes that keep their word.",
+    "line": "I build the tools that make AI agents safe to change."
+  },
+  "intro": "I build agent infrastructure: release gates, listeners, search and evals. Electrical engineering at BITS Pilani Hyderabad.",
+  "links": [
+    {
+      "id": "link-site",
+      "label": "akshit9162.github.io",
+      "href": "https://akshit9162.github.io",
+      "alt": "akshit9162.github.io"
+    },
+    {
+      "id": "link-x",
+      "label": "@aksh7ttt",
+      "href": "https://x.com/aksh7ttt",
+      "alt": "@aksh7ttt on X"
+    },
+    {
+      "id": "link-linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/akshit-gupta-a3b645278",
+      "alt": "LinkedIn"
+    }
+  ],
+  "projects": [
+    {
+      "id": "tidegate",
+      "name": "Tidegate",
+      "repo": "akshit9162/tidegate",
+      "size": "full",
+      "registry": {
+        "type": "npm",
+        "package": "tidegate",
+        "version": "0.1.2"
+      },
+      "tagline": "Nothing ships worse than what's live.",
+      "description": "A release gate for AI agents. 12 versions of my PR agent went through it.",
+      "panel": "sky",
+      "fragment": {
+        "kind": "terminal",
+        "accent": 1,
+        "lines": [
+          "$ tidegate deploy",
+          "Blocked: worse than the live version on 2 real inputs. The live version stays.",
+          "  reply: short 100% (live 100%), no_promises 0% (live 100%)",
+          "    worse: eval no_promises passes 0% vs 100% live",
+          "  Ship it anyway: tidegate promote <version>"
+        ],
+        "accent_colour": "coral"
+      }
+    },
+    {
+      "id": "skillscout",
+      "name": "skillscout",
+      "repo": "akshit9162/skillscout",
+      "size": "half",
+      "registry": {
+        "type": "pypi",
+        "package": "skillscout-cli",
+        "version": "0.5.1"
+      },
+      "tagline": "The right skills find you, every week.",
+      "description": "A weekly index of public agent skills, scored on your machine and scanned before install.",
+      "panel": "sage",
+      "fragment": {
+        "kind": "terminal",
+        "accent": 1,
+        "lines": [
+          "$ skillscout discover --notify",
+          "→ \"23 recommended for you (4 new this run), 11 relevant but flagged high-risk\"",
+          "$ skillscout approve eval-driven-dev",
+          "→ copied, pinned to its commit",
+          "$ skillscout updates",
+          "→ upstream changed it; here's the diff"
+        ]
+      }
+    },
+    {
+      "id": "rayo",
+      "name": "Rayo",
+      "repo": "akshit9162/rayo",
+      "size": "half",
+      "registry": {
+        "type": "site",
+        "label": "live",
+        "url": "https://akshit9162.github.io/rayo/"
+      },
+      "tagline": "Search for the web that agents read.",
+      "description": "It crawls the links between agent sites every day and ranks each network on evidence.",
+      "panel": "sand",
+      "fragment": {
+        "kind": "terminal",
+        "accent": 1,
+        "lines": [
+          "$ node bin/search.mjs \"explain a bank letter\"",
+          "0.886  Plainly Assistant",
+          "       https://sainath998.github.io/plainly-agent/plainly_document_helper",
+          "       rank 0.714, relevance 1, matched [explain,bank,letter], can act",
+          "0.690  Rayo",
+          "       https://akshit9162.github.io/rayo/rayo",
+          "       rank 0.824, relevance 0.6, matched [explain,bank,letter], can act"
+        ]
+      }
+    },
+    {
+      "id": "fourtheye",
+      "name": "fourtheye",
+      "repo": "akshit9162/fourtheye",
+      "size": "full",
+      "registry": {
+        "type": "npm",
+        "package": "fourtheye",
+        "version": "0.1.2"
+      },
+      "tagline": "Your agent sleeps until something matters.",
+      "description": "Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals.",
+      "panel": "sky",
+      "fragment": {
+        "kind": "terminal",
+        "accent": 4,
+        "loop": true,
+        "lines": [
+          "$ fourtheye try listeners/examples/jobs-greenhouse.json 15",
+          "trying jobs-greenhouse for 15s (actions replaced by log; shows what the sources already hold)",
+          "[jobs-greenhouse] New job: Associate Backend Engineer (Remote, United Kingdom)",
+          "[jobs-greenhouse] New job: Backend Engineer, Trusted Agentic Development (Remote, Poland)",
+          "[jobs-greenhouse] New job: Director of Engineering, Database Excellence (Remote, Canada)"
+        ]
+      }
+    }
+  ],
+  "upstream": {
+    "author": "akshit9162",
+    "repos": {
+      "abhigyanpatwari/GitNexus": {},
+      "mozilla-ai/otari": {
+        "org": "Mozilla",
+        "name": "Otari"
+      },
+      "cognizant-ai-labs/agentic-web": {
+        "org": "Cognizant"
+      },
+      "GenAI-Security-Project/GenAI-Red-Team-Lab": {
+        "org": "OWASP",
+        "name": "GenAI Red Team Lab"
+      },
+      "modelcontextprotocol/ext-events": {
+        "org": "MCP"
+      },
+      "apache/airflow": {
+        "org": "Apache",
+        "name": "Airflow"
+      }
+    },
+    "notes": {
+      "abhigyanpatwari/GitNexus#4148": "`detect_changes` maps each diff hunk on the side of the diff the index holds, so deleted functions are no longer missed",
+      "mozilla-ai/otari#2994": "guardrail headers on streamed responses",
+      "mozilla-ai/otari#3056": "a clear error for blocked web access",
+      "mozilla-ai/otari#3454": "the guardrail error code documented",
+      "cognizant-ai-labs/agentic-web#55": "sites can pay for their own default router",
+      "cognizant-ai-labs/agentic-web#83": "owners confirm each public read",
+      "cognizant-ai-labs/agentic-web#84": "Rayo added to the agentic websites list",
+      "GenAI-Security-Project/GenAI-Red-Team-Lab#109": "a lab where a poisoned SKILL.md hijacks a coding agent",
+      "modelcontextprotocol/ext-events#38": "the Events schemas published, with the specification's examples checked in CI",
+      "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
+    },
+    "merged": [
+      "modelcontextprotocol/ext-events#38",
+      "apache/airflow#78667",
+      "abhigyanpatwari/GitNexus#4148",
+      "cognizant-ai-labs/agentic-web#84",
+      "cognizant-ai-labs/agentic-web#83",
+      "cognizant-ai-labs/agentic-web#55",
+      "mozilla-ai/otari#3454",
+      "mozilla-ai/otari#3056",
+      "GenAI-Security-Project/GenAI-Red-Team-Lab#109",
+      "mozilla-ai/otari#2994"
+    ],
+    "titles": {}
+  }
+}
