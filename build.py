@@ -2,10 +2,10 @@
 
 Cards are black panels with a lit top edge (one file, the same on both GitHub themes); each
 holds a softly lit picture with the project's real terminal output on it. The hero, the
-link chips, the headings and the footer have a dark and a light version.
+link chips and the headings have a dark and a light version.
 
 Type: Geist and Geist Mono (SIL OFL 1.1, fonts/OFL.txt), subset and embedded in each SVG.
-The footer is a scope that writes my name in single-stroke Hershey type.
+The name card at the top is a scope that writes my name in single-stroke Hershey type.
 
     pip install fonttools brotli Hershey-Fonts
     python3 build.py                 # every image and README.md
@@ -336,13 +336,7 @@ def card(p) -> str:
     return svg.render()
 
 
-# --------------------------------------------------------------------------- footer: the scope that writes the name
-
-SCOPE = {
-    "dark": dict(bg="#06110c", bezel="#0b1a13", minor="#123323", major="#1b4a33", ink="#8dffc1", dim="#3f8f66", glow=True, rest=.38),
-    "light": dict(bg="#f6f8fa", bezel="#f6f8fa", minor="#e7ebef", major="#d1d9e0", ink="#1f2328", dim="#8c959f", glow=False, rest=.6),
-}
-
+# --------------------------------------------------------------------------- name card: a beam writes the name
 
 def hershey(text, font, height, x, baseline) -> str:
     f = HersheyFonts()
@@ -358,56 +352,39 @@ def hershey(text, font, height, x, baseline) -> str:
     return " ".join("M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in r) for r in runs)
 
 
-def footer(theme: str):
-    t = SCOPE[theme]
-    W, H, LOOP = 1000, 240, 12
-    name = hershey("Akshit Gupta", "scripts", 74, 58, 118)
-    tag = hershey("Built on a scope. Shipped with proof.", "futural", 17, 62, 150)
-    rd = hershey("CH1  200mV/div     M 5ms     TRIG  RISE", "futural", 10, 44, 30)
-    stamp = hershey("EEE   BITS PILANI HYDERABAD", "futural", 10, W - 238, 30)
-    x0, x1, low, high = 40, W - 40, 200, 118
-    step_at = x0 + 0.6 * (x1 - x0)
+def name_card() -> str:
+    """The same black card as the projects: a step response settles across a faint graticule
+    and the beam writes the name once, then the card rests."""
+    c = CARD
+    W, H = 1000, 260
+    svg = Svg(W, H, "Akshit Gupta, written by an oscilloscope beam. Built on a scope. Shipped with proof.")
+    card_frame(svg)
+    gx0, gy0, gx1, gy1 = 40, 40, W - 40, H - 40
+    grid = "".join(f'<line x1="{gx0 + i * (gx1 - gx0) / 10:.1f}" y1="{gy0}" x2="{gx0 + i * (gx1 - gx0) / 10:.1f}" y2="{gy1}"/>'
+                   for i in range(11))
+    grid += "".join(f'<line x1="{gx0}" y1="{gy0 + j * (gy1 - gy0) / 4:.1f}" x2="{gx1}" y2="{gy0 + j * (gy1 - gy0) / 4:.1f}"/>'
+                    for j in range(5))
+    svg.add(f'<g stroke="rgba(214,235,253,0.07)">{grid}</g>')
+    step_at, low, high = gx0 + 0.62 * (gx1 - gx0), gy1 - 18, gy0 + 70
     pts = []
     for i in range(481):
-        x = x0 + (x1 - x0) * i / 480
+        x = gx0 + (gx1 - gx0) * i / 480
         u = (x - step_at) / 34
         pts.append((x, low if u < 0 else high + (low - high) * exp(-0.5 * u) * cos(2.6 * u)))
-    grid = []
-    for i in range(11):
-        x = 40 + i * (W - 80) / 10
-        grid.append(f'<line x1="{x:.1f}" y1="40" x2="{x:.1f}" y2="{H - 20}" class="g{"M" if i in (0, 5, 10) else ""}"/>')
-    for j in range(5):
-        y = 40 + j * (H - 60) / 4
-        grid.append(f'<line x1="40" y1="{y:.1f}" x2="{W - 40}" y2="{y:.1f}" class="g{"M" if j in (0, 2, 4) else ""}"/>')
-    fl = ' filter="url(#g)"' if t["glow"] else ""
-    flt = ('<filter id="g" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/>'
-           '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-           if t["glow"] else "")
-    p = LOOP / 100
-    css = f"""
-.g{{stroke:{t['minor']};stroke-width:1}}.gM{{stroke:{t['major']};stroke-width:1}}
-.ink{{fill:none;stroke:{t['ink']};stroke-linecap:round;stroke-linejoin:round}}
-.dim{{fill:none;stroke:{t['dim']};stroke-width:1.1;stroke-linecap:round}}
-.sig{{stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;animation:sig {LOOP}s linear infinite}}
-@keyframes sig{{0%{{stroke-dashoffset:1;opacity:1}}{2.2/p:.1f}%{{stroke-dashoffset:0;opacity:1}}{5/p:.1f}%{{opacity:{t['rest']}}}{10.4/p:.1f}%{{stroke-dashoffset:0;opacity:{t['rest']}}}{11.4/p:.1f}%,100%{{stroke-dashoffset:0;opacity:0}}}}
-.wipe{{animation:wipe {LOOP}s linear infinite}}
-@keyframes wipe{{0%,{1.6/p:.1f}%{{transform:scaleX(0)}}{4.6/p:.1f}%,100%{{transform:scaleX(1)}}}}
-.write{{animation:write {LOOP}s linear infinite}}
-@keyframes write{{0%,{10.4/p:.1f}%{{opacity:1}}{11.4/p:.1f}%,100%{{opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{.sig,.wipe,.write{{animation:none}}.sig{{stroke-dashoffset:0;opacity:{t['rest']}}}}}
-"""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Akshit Gupta, written by an oscilloscope beam. Built on a scope. Shipped with proof.">
-<defs>{flt}<clipPath id="sweep"><rect class="wipe" x="40" y="0" width="{W - 80}" height="{H}" style="transform-origin:40px 0"/></clipPath></defs>
-<style>{css}</style>
-<rect width="{W}" height="{H}" rx="18" fill="{t['bezel']}"/>
-<rect x="28" y="14" width="{W - 56}" height="{H - 22}" rx="12" fill="{t['bg']}"/>
-{''.join(grid)}
-<path class="dim" d="{rd}"/><path class="dim" d="{stamp}"/>
-<path class="ink sig" pathLength="1" d="{poly(pts)}"{fl}/>
-<g class="write" clip-path="url(#sweep)"{fl}><path class="ink" style="stroke-width:2.6" d="{name}"/><path class="ink" style="stroke-width:1.5" d="{tag}"/></g>
-</svg>
-"""
-
+    name = hershey("Akshit Gupta", "scripts", 84, 64, 140)
+    svg.defs.append(f'<clipPath id="wipe"><rect class="wipe" x="0" y="0" width="{W}" height="{H}"/></clipPath>')
+    svg.css.append(
+        ".trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.22,1,.36,1) .2s forwards}"
+        "@keyframes draw{to{stroke-dashoffset:0}}"
+        ".wipe{transform:scaleX(0);transform-origin:64px 0;animation:wipe 2.6s cubic-bezier(.4,0,.2,1) .6s forwards}"
+        "@keyframes wipe{to{transform:scaleX(1)}}"
+        "@media (prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}.wipe{animation:none;transform:none}}")
+    svg.add(f'<path class="trace" pathLength="1" d="{poly(pts)}" fill="none" stroke="{c["faint"]}" stroke-width="1.6"/>')
+    svg.add(f'<path clip-path="url(#wipe)" d="{name}" fill="none" stroke="{c["ink"]}" stroke-width="2.4" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
+    svg.text(66, 192, "Built on a scope. Shipped with proof.", 18, c["soft"], "sans", 400)
+    svg.text(W - 40, 192, "EEE · BITS Pilani Hyderabad", 13, c["faint"], "mono", 400, anchor="end")
+    return svg.render()
 
 
 # --------------------------------------------------------------------------- the page
@@ -417,7 +394,6 @@ THEMED = {
     **{l["id"]: chip(l) for l in DATA["links"]},
     "h-built": heading("Things I've built.", "Each one is in use."),
     "h-upstream": heading("Merged upstream.", "Fixes the maintainers took."),
-    "footer": footer,
 }
 CARDS = {p["id"]: p for p in DATA["projects"]}
 
@@ -475,7 +451,10 @@ def readme() -> str:
     parts = [
         "<!-- Generated by build.py from profile.json; edit those, not this file. -->",
         "",
-        f'<a href="https://akshit9162.github.io">{picture("hero", h["headline"] + " " + h["line"], "width=\"100%\"")}</a>',
+        '<a href="https://akshit9162.github.io"><img src="assets/name.svg" width="100%" '
+        'alt="Akshit Gupta, written by an oscilloscope beam. Built on a scope. Shipped with proof."></a>',
+        "",
+        picture("hero", h["headline"] + " " + h["line"], 'width="100%"'),
         "",
         f"<p>\n{chips}\n</p>",
         "",
@@ -488,19 +467,17 @@ def readme() -> str:
         "",
         *upstream_md(),
         "",
-        "<br>",
-        "",
-        picture("footer", "Akshit Gupta, written by an oscilloscope beam. Built on a scope. Shipped with proof.", 'width="100%"'),
-        "",
     ]
     return "\n".join(parts)
 
 
 def main(argv: list[str]) -> None:
-    names = argv or [*THEMED, *CARDS]
+    names = argv or ["name", *THEMED, *CARDS]
     OUT.mkdir(exist_ok=True)
     for n in names:
-        if n in CARDS:
+        if n == "name":
+            (OUT / "name.svg").write_text(name_card())
+        elif n in CARDS:
             (OUT / f"{n}.svg").write_text(card(CARDS[n]))
         else:
             for th in THEMES:
