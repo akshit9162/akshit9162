@@ -20,6 +20,7 @@ import base64
 import io
 import json
 import sys
+from datetime import date
 from functools import lru_cache
 from math import cos, exp
 from pathlib import Path
@@ -336,6 +337,39 @@ def card(p) -> str:
     return svg.render()
 
 
+def fit(text: str, family: str, weight: int, size: float, width: float) -> str:
+    """Cut text with an ellipsis so it fits in width."""
+    if measure(text, family, weight, size) <= width:
+        return text
+    while text and measure(text + "…", family, weight, size) > width:
+        text = text[:-1]
+    return text.rstrip(" ,;:") + "…"
+
+
+def shipped_alt() -> str:
+    return "Recently shipped: " + "; ".join(f'{e["date"]} {e["text"]} ({e["where"]})' for e in DATA["shipped"])
+
+
+def shipped_card() -> str:
+    """Recently shipped: releases and merged pull requests, refreshed daily by refresh.py."""
+    c, rows = CARD, DATA["shipped"]
+    W, top, row = 1000, 104, 56
+    svg = Svg(W, top + row * len(rows) + 16, shipped_alt())
+    card_frame(svg)
+    svg.text(40, 64, "Recently shipped", 20, c["ink"], "sans", 500)
+    svg.text(W - 40, 64, "updated daily", 13, c["faint"], "mono", 400, anchor="end")
+    for i, e in enumerate(rows):
+        y = top + i * row
+        svg.add(f'<rect x="40" y="{y}" width="{W - 80}" height="1" fill="rgba(255,255,255,0.08)"/>')
+        base = y + row / 2 + 5
+        svg.text(40, base, date.fromisoformat(e["date"]).strftime("%b %d"), 13, c["faint"], "mono", 400)
+        where = e["where"].split("/")[1]
+        ww = svg.text(W - 40, base, where, 13, c["faint"], "mono", 400, anchor="end")
+        text = e["text"].replace("`", "")
+        svg.text(128, base, fit(text, "sans", 400, 16, W - 40 - ww - 32 - 128), 16, c["soft"], "sans", 400)
+    return svg.render()
+
+
 # --------------------------------------------------------------------------- name card: a beam writes the name
 
 def hershey(text, font, height, x, baseline) -> str:
@@ -463,6 +497,8 @@ def readme() -> str:
         picture("h-built", "Things I've built. Each one is in use.", 'width="100%"'),
         "",
         *card_rows(),
+        *([f'<img src="assets/shipped.svg" width="100%" alt="{attr(shipped_alt())}">', ""]
+          if DATA.get("shipped") else []),
         picture("h-upstream", "Merged upstream. Fixes the maintainers took.", 'width="100%"'),
         "",
         *upstream_md(),
@@ -472,11 +508,14 @@ def readme() -> str:
 
 
 def main(argv: list[str]) -> None:
-    names = argv or ["name", *THEMED, *CARDS]
+    names = argv or ["name", "shipped", *THEMED, *CARDS]
     OUT.mkdir(exist_ok=True)
     for n in names:
         if n == "name":
             (OUT / "name.svg").write_text(name_card())
+        elif n == "shipped":
+            if DATA.get("shipped"):
+                (OUT / "shipped.svg").write_text(shipped_card())
         elif n in CARDS:
             (OUT / f"{n}.svg").write_text(card(CARDS[n]))
         else:

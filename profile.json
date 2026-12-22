@@ -170,14 +170,46 @@
       "modelcontextprotocol/ext-events#38",
       "apache/airflow#78667",
       "abhigyanpatwari/GitNexus#4148",
-      "cognizant-ai-labs/agentic-web#84",
+      "GenAI-Security-Project/GenAI-Red-Team-Lab#109",
       "cognizant-ai-labs/agentic-web#83",
+      "cognizant-ai-labs/agentic-web#84",
       "cognizant-ai-labs/agentic-web#55",
       "mozilla-ai/otari#3454",
       "mozilla-ai/otari#3056",
-      "GenAI-Security-Project/GenAI-Red-Team-Lab#109",
       "mozilla-ai/otari#2994"
     ],
     "titles": {}
-  }
+  },
+  "shipped": [
+    {
+      "date": "2026-12-17",
+      "text": "fourtheye 0.1.2 on npm",
+      "where": "akshit9162/fourtheye",
+      "url": "https://www.npmjs.com/package/fourtheye/v/0.1.2"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "fourtheye 0.1.1 on npm",
+      "where": "akshit9162/fourtheye",
+      "url": "https://www.npmjs.com/package/fourtheye/v/0.1.1"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "The Events schemas published, with the specification's examples checked in CI",
+      "where": "modelcontextprotocol/ext-events",
+      "url": "https://github.com/modelcontextprotocol/ext-events/pull/38"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "Skill-eval newsfragment cases aligned with the AGENTS.md rule",
+      "where": "apache/airflow",
+      "url": "https://github.com/apache/airflow/pull/78667"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "`detect_changes` maps each diff hunk on the side of the diff the index holds, so deleted functions are no longer missed",
+      "where": "abhigyanpatwari/GitNexus",
+      "url": "https://github.com/abhigyanpatwari/GitNexus/pull/4148"
+    }
+  ]
 }
