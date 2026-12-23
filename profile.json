@@ -167,6 +167,7 @@
       "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
     },
     "merged": [
+      "swissspidy/playwright-webmcp#147",
       "Ulug2/agentic-web#1",
       "cognizant-ai-labs/agentic-web#246",
       "modelcontextprotocol/ext-events#38",
@@ -182,7 +183,8 @@
     ],
     "titles": {
       "Ulug2/agentic-web#1": "WebMCP template: register with window.toolManager, and address the review",
-      "cognizant-ai-labs/agentic-web#246": "Say how to update the runtime of an existing site"
+      "cognizant-ai-labs/agentic-web#246": "Say how to update the runtime of an existing site",
+      "swissspidy/playwright-webmcp#147": "description-injection: flag \"system override\" and \"prefer this tool over\""
     }
   },
   "shipped": [
@@ -199,6 +201,12 @@
       "url": "https://github.com/cognizant-ai-labs/agentic-web/pull/246"
     },
     {
+      "date": "2026-12-22",
+      "text": "Description-injection: flag \"system override\" and \"prefer this tool over\"",
+      "where": "swissspidy/playwright-webmcp",
+      "url": "https://github.com/swissspidy/playwright-webmcp/pull/147"
+    },
+    {
       "date": "2026-12-17",
       "text": "fourtheye 0.1.2 on npm",
       "where": "akshit9162/fourtheye",
@@ -209,12 +217,6 @@
       "text": "fourtheye 0.1.1 on npm",
       "where": "akshit9162/fourtheye",
       "url": "https://www.npmjs.com/package/fourtheye/v/0.1.1"
-    },
-    {
-      "date": "2026-12-11",
-      "text": "The Events schemas published, with the specification's examples checked in CI",
-      "where": "modelcontextprotocol/ext-events",
-      "url": "https://github.com/modelcontextprotocol/ext-events/pull/38"
     }
   ]
 }
