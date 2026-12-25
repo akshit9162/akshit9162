@@ -167,6 +167,8 @@
       "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
     },
     "merged": [
+      "UsefulSoftwareCo/executor#2711",
+      "panyam/mcpconformance#29",
       "swissspidy/playwright-webmcp#147",
       "Ulug2/agentic-web#1",
       "cognizant-ai-labs/agentic-web#246",
@@ -184,10 +186,24 @@
     "titles": {
       "Ulug2/agentic-web#1": "WebMCP template: register with window.toolManager, and address the review",
       "cognizant-ai-labs/agentic-web#246": "Say how to update the runtime of an existing site",
-      "swissspidy/playwright-webmcp#147": "description-injection: flag \"system override\" and \"prefer this tool over\""
+      "swissspidy/playwright-webmcp#147": "description-injection: flag \"system override\" and \"prefer this tool over\"",
+      "UsefulSoftwareCo/executor#2711": "Let native-mode connections list and subscribe to app events",
+      "panyam/mcpconformance#29": "fix(events-client): give mock event types a payloadSchema and grant heartbeatMs"
     }
   },
   "shipped": [
+    {
+      "date": "2026-12-25",
+      "text": "Let native-mode connections list and subscribe to app events",
+      "where": "UsefulSoftwareCo/executor",
+      "url": "https://github.com/UsefulSoftwareCo/executor/pull/2711"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Fix(events-client): give mock event types a payloadSchema and grant heartbeatMs",
+      "where": "panyam/mcpconformance",
+      "url": "https://github.com/panyam/mcpconformance/pull/29"
+    },
     {
       "date": "2026-12-22",
       "text": "WebMCP template: register with window.toolManager, and address the review",
@@ -205,18 +221,6 @@
       "text": "Description-injection: flag \"system override\" and \"prefer this tool over\"",
       "where": "swissspidy/playwright-webmcp",
       "url": "https://github.com/swissspidy/playwright-webmcp/pull/147"
-    },
-    {
-      "date": "2026-12-17",
-      "text": "fourtheye 0.1.2 on npm",
-      "where": "akshit9162/fourtheye",
-      "url": "https://www.npmjs.com/package/fourtheye/v/0.1.2"
-    },
-    {
-      "date": "2026-12-12",
-      "text": "fourtheye 0.1.1 on npm",
-      "where": "akshit9162/fourtheye",
-      "url": "https://www.npmjs.com/package/fourtheye/v/0.1.1"
     }
   ]
 }
