@@ -167,6 +167,10 @@
       "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
     },
     "merged": [
+      "Significant-Gravitas/AutoGPT#18688",
+      "Significant-Gravitas/AutoGPT#18684",
+      "Significant-Gravitas/AutoGPT#18683",
+      "Significant-Gravitas/AutoGPT#18686",
       "UsefulSoftwareCo/executor#2711",
       "panyam/mcpconformance#29",
       "swissspidy/playwright-webmcp#147",
@@ -188,10 +192,20 @@
       "cognizant-ai-labs/agentic-web#246": "Say how to update the runtime of an existing site",
       "swissspidy/playwright-webmcp#147": "description-injection: flag \"system override\" and \"prefer this tool over\"",
       "UsefulSoftwareCo/executor#2711": "Let native-mode connections list and subscribe to app events",
-      "panyam/mcpconformance#29": "fix(events-client): give mock event types a payloadSchema and grant heartbeatMs"
+      "panyam/mcpconformance#29": "fix(events-client): give mock event types a payloadSchema and grant heartbeatMs",
+      "Significant-Gravitas/AutoGPT#18688": "fix(classic): let Battleship solutions import the given classes relatively",
+      "Significant-Gravitas/AutoGPT#18684": "fix(classic): grade pytest challenges with the tests the agent was given",
+      "Significant-Gravitas/AutoGPT#18683": "fix(classic): grade PasswordGenerator and ThreeSum on what the task asks",
+      "Significant-Gravitas/AutoGPT#18686": "fix(classic): run FileOrganizer and TicTacToe solutions with the evaluator's Python"
     }
   },
   "shipped": [
+    {
+      "date": "2026-12-26",
+      "text": "Fix(classic): run FileOrganizer and TicTacToe solutions with the evaluator's Python",
+      "where": "Significant-Gravitas/AutoGPT",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18686"
+    },
     {
       "date": "2026-12-25",
       "text": "Let native-mode connections list and subscribe to app events",
@@ -215,12 +229,6 @@
       "text": "Say how to update the runtime of an existing site",
       "where": "cognizant-ai-labs/agentic-web",
       "url": "https://github.com/cognizant-ai-labs/agentic-web/pull/246"
-    },
-    {
-      "date": "2026-12-22",
-      "text": "Description-injection: flag \"system override\" and \"prefer this tool over\"",
-      "where": "swissspidy/playwright-webmcp",
-      "url": "https://github.com/swissspidy/playwright-webmcp/pull/147"
     }
   ]
 }
