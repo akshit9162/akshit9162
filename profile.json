@@ -112,7 +112,7 @@
       "registry": {
         "type": "npm",
         "package": "fourtheye",
-        "version": "0.1.2"
+        "version": "0.3.0"
       },
       "tagline": "Your agent sleeps until something matters.",
       "description": "Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals.",
@@ -167,6 +167,11 @@
       "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
     },
     "merged": [
+      "opensandbox-group/OpenSandbox#4075",
+      "PeWu/topola-viewer#382",
+      "holon-run/uxc#528",
+      "mark3labs/mcp-go#1618",
+      "evalstate/fast-agent#1237",
       "Significant-Gravitas/AutoGPT#18688",
       "Significant-Gravitas/AutoGPT#18684",
       "Significant-Gravitas/AutoGPT#18683",
@@ -196,39 +201,44 @@
       "Significant-Gravitas/AutoGPT#18688": "fix(classic): let Battleship solutions import the given classes relatively",
       "Significant-Gravitas/AutoGPT#18684": "fix(classic): grade pytest challenges with the tests the agent was given",
       "Significant-Gravitas/AutoGPT#18683": "fix(classic): grade PasswordGenerator and ThreeSum on what the task asks",
-      "Significant-Gravitas/AutoGPT#18686": "fix(classic): run FileOrganizer and TicTacToe solutions with the evaluator's Python"
+      "Significant-Gravitas/AutoGPT#18686": "fix(classic): run FileOrganizer and TicTacToe solutions with the evaluator's Python",
+      "opensandbox-group/OpenSandbox#4075": "feat(server): record renewals and Docker TTL expiry in lifecycle history (OSEP-0029 R10)",
+      "PeWu/topola-viewer#382": "Register WebMCP tools on document.modelContext",
+      "holon-run/uxc#528": "fix(mcp): send Mcp-Param headers on events/stream",
+      "mark3labs/mcp-go#1618": "fix(transport): drop inherited HTTP request headers on in-process requests",
+      "evalstate/fast-agent#1237": "fix(mcp): send Mcp-Param headers on events/poll and events/stream"
     }
   },
   "shipped": [
     {
+      "date": "2026-12-27",
+      "text": "fourtheye 0.3.0 on npm",
+      "where": "akshit9162/fourtheye",
+      "url": "https://www.npmjs.com/package/fourtheye/v/0.3.0"
+    },
+    {
+      "date": "2026-12-27",
+      "text": "Feat(server): record renewals and Docker TTL expiry in lifecycle history (OSEP-0029 R10)",
+      "where": "opensandbox-group/OpenSandbox",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4075"
+    },
+    {
       "date": "2026-12-26",
-      "text": "Fix(classic): run FileOrganizer and TicTacToe solutions with the evaluator's Python",
-      "where": "Significant-Gravitas/AutoGPT",
-      "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18686"
+      "text": "Register WebMCP tools on document.modelContext",
+      "where": "PeWu/topola-viewer",
+      "url": "https://github.com/PeWu/topola-viewer/pull/382"
     },
     {
-      "date": "2026-12-25",
-      "text": "Let native-mode connections list and subscribe to app events",
-      "where": "UsefulSoftwareCo/executor",
-      "url": "https://github.com/UsefulSoftwareCo/executor/pull/2711"
+      "date": "2026-12-26",
+      "text": "Fix(transport): drop inherited HTTP request headers on in-process requests",
+      "where": "mark3labs/mcp-go",
+      "url": "https://github.com/mark3labs/mcp-go/pull/1618"
     },
     {
-      "date": "2026-12-25",
-      "text": "Fix(events-client): give mock event types a payloadSchema and grant heartbeatMs",
-      "where": "panyam/mcpconformance",
-      "url": "https://github.com/panyam/mcpconformance/pull/29"
-    },
-    {
-      "date": "2026-12-22",
-      "text": "WebMCP template: register with window.toolManager, and address the review",
-      "where": "Ulug2/agentic-web",
-      "url": "https://github.com/Ulug2/agentic-web/pull/1"
-    },
-    {
-      "date": "2026-12-22",
-      "text": "Say how to update the runtime of an existing site",
-      "where": "cognizant-ai-labs/agentic-web",
-      "url": "https://github.com/cognizant-ai-labs/agentic-web/pull/246"
+      "date": "2026-12-26",
+      "text": "Fix(mcp): send Mcp-Param headers on events/stream",
+      "where": "holon-run/uxc",
+      "url": "https://github.com/holon-run/uxc/pull/528"
     }
   ]
 }
