@@ -112,7 +112,7 @@
       "registry": {
         "type": "npm",
         "package": "fourtheye",
-        "version": "0.3.0"
+        "version": "0.4.0"
       },
       "tagline": "Your agent sleeps until something matters.",
       "description": "Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals.",
@@ -167,6 +167,8 @@
       "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
     },
     "merged": [
+      "agentarea/agentarea#1357",
+      "agentarea/agentarea#1358",
       "opensandbox-group/OpenSandbox#4075",
       "PeWu/topola-viewer#382",
       "holon-run/uxc#528",
@@ -206,15 +208,23 @@
       "PeWu/topola-viewer#382": "Register WebMCP tools on document.modelContext",
       "holon-run/uxc#528": "fix(mcp): send Mcp-Param headers on events/stream",
       "mark3labs/mcp-go#1618": "fix(transport): drop inherited HTTP request headers on in-process requests",
-      "evalstate/fast-agent#1237": "fix(mcp): send Mcp-Param headers on events/poll and events/stream"
+      "evalstate/fast-agent#1237": "fix(mcp): send Mcp-Param headers on events/poll and events/stream",
+      "agentarea/agentarea#1357": "fix(streams): send Mcp-Param headers on MCP Events requests",
+      "agentarea/agentarea#1358": "fix(streams): send each webhook delivery under its own webhook-id"
     }
   },
   "shipped": [
     {
       "date": "2026-12-27",
-      "text": "fourtheye 0.3.0 on npm",
+      "text": "fourtheye 0.4.0 on npm",
       "where": "akshit9162/fourtheye",
-      "url": "https://www.npmjs.com/package/fourtheye/v/0.3.0"
+      "url": "https://www.npmjs.com/package/fourtheye/v/0.4.0"
+    },
+    {
+      "date": "2026-12-27",
+      "text": "Fix(streams): send each webhook delivery under its own webhook-id",
+      "where": "agentarea/agentarea",
+      "url": "https://github.com/agentarea/agentarea/pull/1358"
     },
     {
       "date": "2026-12-27",
@@ -233,12 +243,6 @@
       "text": "Fix(transport): drop inherited HTTP request headers on in-process requests",
       "where": "mark3labs/mcp-go",
       "url": "https://github.com/mark3labs/mcp-go/pull/1618"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "Fix(mcp): send Mcp-Param headers on events/stream",
-      "where": "holon-run/uxc",
-      "url": "https://github.com/holon-run/uxc/pull/528"
     }
   ]
 }

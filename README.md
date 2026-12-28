@@ -20,10 +20,11 @@ I build agent infrastructure: release gates, listeners, search and evals. Electr
 
 <p><a href="https://github.com/akshit9162/fourtheye"><img src="assets/fourtheye.svg" width="100%" alt="fourtheye: Your agent sleeps until something matters. Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals."></a></p>
 
-<img src="assets/shipped.svg" width="100%" alt="Recently shipped: 2026-12-27 fourtheye 0.3.0 on npm (akshit9162/fourtheye); 2026-12-27 Feat(server): record renewals and Docker TTL expiry in lifecycle history (OSEP-0029 R10) (opensandbox-group/OpenSandbox); 2026-12-26 Register WebMCP tools on document.modelContext (PeWu/topola-viewer); 2026-12-26 Fix(transport): drop inherited HTTP request headers on in-process requests (mark3labs/mcp-go); 2026-12-26 Fix(mcp): send Mcp-Param headers on events/stream (holon-run/uxc)">
+<img src="assets/shipped.svg" width="100%" alt="Recently shipped: 2026-12-27 fourtheye 0.4.0 on npm (akshit9162/fourtheye); 2026-12-27 Fix(streams): send each webhook delivery under its own webhook-id (agentarea/agentarea); 2026-12-27 Feat(server): record renewals and Docker TTL expiry in lifecycle history (OSEP-0029 R10) (opensandbox-group/OpenSandbox); 2026-12-26 Register WebMCP tools on document.modelContext (PeWu/topola-viewer); 2026-12-26 Fix(transport): drop inherited HTTP request headers on in-process requests (mark3labs/mcp-go)">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-upstream-dark.svg"><img src="assets/h-upstream-light.svg" width="100%" alt="Merged upstream. Fixes the maintainers took."></picture>
 
+- **[agentarea](https://github.com/agentarea/agentarea)**: Fix(streams): send Mcp-Param headers on MCP Events requests ([#1357](https://github.com/agentarea/agentarea/pull/1357)), fix(streams): send each webhook delivery under its own webhook-id ([#1358](https://github.com/agentarea/agentarea/pull/1358)).
 - **[OpenSandbox](https://github.com/opensandbox-group/OpenSandbox)**: Feat(server): record renewals and Docker TTL expiry in lifecycle history (OSEP-0029 R10) ([#4075](https://github.com/opensandbox-group/OpenSandbox/pull/4075)).
 - **[topola-viewer](https://github.com/PeWu/topola-viewer)**: Register WebMCP tools on document.modelContext ([#382](https://github.com/PeWu/topola-viewer/pull/382)).
 - **[uxc](https://github.com/holon-run/uxc)**: Fix(mcp): send Mcp-Param headers on events/stream ([#528](https://github.com/holon-run/uxc/pull/528)).
