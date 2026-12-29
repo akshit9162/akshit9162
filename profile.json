@@ -167,6 +167,7 @@
       "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
     },
     "merged": [
+      "SolidInvoice/SolidInvoice#3256",
       "agentarea/agentarea#1357",
       "agentarea/agentarea#1358",
       "opensandbox-group/OpenSandbox#4075",
@@ -210,10 +211,17 @@
       "mark3labs/mcp-go#1618": "fix(transport): drop inherited HTTP request headers on in-process requests",
       "evalstate/fast-agent#1237": "fix(mcp): send Mcp-Param headers on events/poll and events/stream",
       "agentarea/agentarea#1357": "fix(streams): send Mcp-Param headers on MCP Events requests",
-      "agentarea/agentarea#1358": "fix(streams): send each webhook delivery under its own webhook-id"
+      "agentarea/agentarea#1358": "fix(streams): send each webhook delivery under its own webhook-id",
+      "SolidInvoice/SolidInvoice#3256": "Register WebMCP tools on document.modelContext with registerTool"
     }
   },
   "shipped": [
+    {
+      "date": "2026-12-28",
+      "text": "Register WebMCP tools on document.modelContext with registerTool",
+      "where": "SolidInvoice/SolidInvoice",
+      "url": "https://github.com/SolidInvoice/SolidInvoice/pull/3256"
+    },
     {
       "date": "2026-12-27",
       "text": "fourtheye 0.4.0 on npm",
@@ -237,12 +245,6 @@
       "text": "Register WebMCP tools on document.modelContext",
       "where": "PeWu/topola-viewer",
       "url": "https://github.com/PeWu/topola-viewer/pull/382"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "Fix(transport): drop inherited HTTP request headers on in-process requests",
-      "where": "mark3labs/mcp-go",
-      "url": "https://github.com/mark3labs/mcp-go/pull/1618"
     }
   ]
 }
