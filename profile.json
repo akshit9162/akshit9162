@@ -112,7 +112,7 @@
       "registry": {
         "type": "npm",
         "package": "fourtheye",
-        "version": "0.4.0"
+        "version": "0.8.0"
       },
       "tagline": "Your agent sleeps until something matters.",
       "description": "Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals.",
@@ -133,25 +133,39 @@
   ],
   "upstream": {
     "author": "akshit9162",
+    "featured": [
+      "mozilla-ai/otari",
+      "apache/airflow",
+      "modelcontextprotocol/ext-events",
+      "GenAI-Security-Project/GenAI-Red-Team-Lab",
+      "Significant-Gravitas/AutoGPT",
+      "abhigyanpatwari/GitNexus",
+      "cognizant-ai-labs/agentic-web"
+    ],
     "repos": {
       "abhigyanpatwari/GitNexus": {},
       "mozilla-ai/otari": {
         "org": "Mozilla",
-        "name": "Otari"
+        "name": "Otari",
+        "badge": "Mozilla"
       },
       "cognizant-ai-labs/agentic-web": {
-        "org": "Cognizant"
+        "org": "Cognizant",
+        "badge": "Cognizant"
       },
       "GenAI-Security-Project/GenAI-Red-Team-Lab": {
         "org": "OWASP",
-        "name": "GenAI Red Team Lab"
+        "name": "GenAI Red Team Lab",
+        "badge": "OWASP"
       },
       "modelcontextprotocol/ext-events": {
-        "org": "MCP"
+        "org": "MCP",
+        "badge": "Model Context Protocol"
       },
       "apache/airflow": {
         "org": "Apache",
-        "name": "Airflow"
+        "name": "Airflow",
+        "badge": "Apache Airflow"
       }
     },
     "notes": {
@@ -164,9 +178,13 @@
       "cognizant-ai-labs/agentic-web#84": "Rayo added to the agentic websites list",
       "GenAI-Security-Project/GenAI-Red-Team-Lab#109": "a lab where a poisoned SKILL.md hijacks a coding agent",
       "modelcontextprotocol/ext-events#38": "the Events schemas published, with the specification's examples checked in CI",
-      "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule"
+      "apache/airflow#78667": "skill-eval newsfragment cases aligned with the AGENTS.md rule",
+      "Silentely/eSIM-Tools#132": "register WebMCP tools on document.modelContext"
     },
     "merged": [
+      "Silentely/eSIM-Tools#132",
+      "0xErwin1/dbflux#1751",
+      "CoWork-OS/CoWork-OS#1351",
       "SolidInvoice/SolidInvoice#3256",
       "agentarea/agentarea#1357",
       "agentarea/agentarea#1358",
@@ -212,39 +230,41 @@
       "evalstate/fast-agent#1237": "fix(mcp): send Mcp-Param headers on events/poll and events/stream",
       "agentarea/agentarea#1357": "fix(streams): send Mcp-Param headers on MCP Events requests",
       "agentarea/agentarea#1358": "fix(streams): send each webhook delivery under its own webhook-id",
-      "SolidInvoice/SolidInvoice#3256": "Register WebMCP tools on document.modelContext with registerTool"
+      "SolidInvoice/SolidInvoice#3256": "Register WebMCP tools on document.modelContext with registerTool",
+      "0xErwin1/dbflux#1751": "fix(web): register WebMCP docs tools on document.modelContext",
+      "CoWork-OS/CoWork-OS#1351": "fix(mcp): encode Mcp-Name and send Mcp-Param headers on Streamable HTTP"
     }
   },
   "shipped": [
+    {
+      "date": "2026-12-30",
+      "text": "fourtheye 0.8.0 on npm",
+      "where": "akshit9162/fourtheye",
+      "url": "https://www.npmjs.com/package/fourtheye/v/0.8.0"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "Register WebMCP tools on document.modelContext",
+      "where": "Silentely/eSIM-Tools",
+      "url": "https://github.com/Silentely/eSIM-Tools/pull/132"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "Fix(web): register WebMCP docs tools on document.modelContext",
+      "where": "0xErwin1/dbflux",
+      "url": "https://github.com/0xErwin1/dbflux/pull/1751"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "Fix(mcp): encode Mcp-Name and send Mcp-Param headers on Streamable HTTP",
+      "where": "CoWork-OS/CoWork-OS",
+      "url": "https://github.com/CoWork-OS/CoWork-OS/pull/1351"
+    },
     {
       "date": "2026-12-28",
       "text": "Register WebMCP tools on document.modelContext with registerTool",
       "where": "SolidInvoice/SolidInvoice",
       "url": "https://github.com/SolidInvoice/SolidInvoice/pull/3256"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "fourtheye 0.4.0 on npm",
-      "where": "akshit9162/fourtheye",
-      "url": "https://www.npmjs.com/package/fourtheye/v/0.4.0"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "Fix(streams): send each webhook delivery under its own webhook-id",
-      "where": "agentarea/agentarea",
-      "url": "https://github.com/agentarea/agentarea/pull/1358"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "Feat(server): record renewals and Docker TTL expiry in lifecycle history (OSEP-0029 R10)",
-      "where": "opensandbox-group/OpenSandbox",
-      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4075"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "Register WebMCP tools on document.modelContext",
-      "where": "PeWu/topola-viewer",
-      "url": "https://github.com/PeWu/topola-viewer/pull/382"
     }
   ]
 }

@@ -19,6 +19,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import re
 import sys
 from datetime import date
 from functools import lru_cache
@@ -121,6 +122,7 @@ def woff2_b64(family: str, weight: int, chars: str) -> str:
 class Svg:
     def __init__(self, w: int, h: int, label: str):
         self.w, self.h, self.label = w, h, label
+        self.gutter = (0, 0)   # transparent space left and right of the drawing
         self.parts: list[str] = []
         self.defs: list[str] = []
         self.css: list[str] = []
@@ -144,8 +146,10 @@ class Svg:
             for (fam, wt), ch in sorted(self.used.items()))
         css = faces + "".join(self.css)
         lab = attr(self.label)
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-                f'viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{lab}">\n'
+        left, right = self.gutter
+        w = self.w + left + right
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{self.h}" '
+                f'viewBox="{-left} 0 {w} {self.h}" role="img" aria-label="{lab}">\n'
                 f'<defs>{"".join(self.defs)}</defs><style>{css}</style>\n'
                 + "\n".join(self.parts) + "\n</svg>\n")
 
@@ -171,10 +175,11 @@ def heading_lines(svg: Svg, x, y, lines, size, theme, lh=1.12, gid="hg"):
 def hero(theme):
     t = THEMES[theme]
     h = DATA["hero"]
-    svg = Svg(1000, 250, f'{h["headline"]} {h["line"]}')
     lines = wrap(h["headline"], "sans", 400, 72, 960, -0.05)
-    y = heading_lines(svg, 0, 92, lines, 72, t, 1.02)
-    svg.text(0, y + 22, h["line"], 20, t["soft"], "sans", 400)
+    last = 92 + (len(lines) - 1) * 72 * 1.02
+    svg = Svg(1000, int(last + 76), f'{h["headline"]} {h["line"]}')
+    heading_lines(svg, 0, 92, lines, 72, t, 1.02)
+    svg.text(0, last + 48, h["line"], 20, t["soft"], "sans", 400)
     return svg.render()
 
 
@@ -322,9 +327,14 @@ LAYOUT = {
 }
 
 
+HALVES = [p["id"] for p in DATA["projects"] if p["size"] == "half"]
+
+
 def card(p) -> str:
     L = LAYOUT[p["size"]]
     svg = Svg(L["w"], L["h"], alt_for(p))
+    if p["size"] == "half":   # two halves fill the row; the gap between them is inside the images
+        svg.gutter = (0, 12) if HALVES.index(p["id"]) % 2 == 0 else (12, 0)
     card_frame(svg)
     card_text(svg, p, *L["text"])
     x0, y0, x1, y1 = L["panel"]
@@ -346,8 +356,26 @@ def fit(text: str, family: str, weight: int, size: float, width: float) -> str:
     return text.rstrip(" ,;:") + "…"
 
 
+COMMIT_TYPE = re.compile(r"^[^\w`]*(feat|fix|docs|chore|refactor|test|perf|ci|build|style)(\([^)]*\))?!?:\s*", re.I)
+
+
+def plain(title: str) -> str:
+    """A pull request title without its commit-type prefix: "fix(mcp): send X" -> "send X"."""
+    return COMMIT_TYPE.sub("", title)
+
+
+def sentence(s: str) -> str:
+    return s if s.startswith("`") else s[0].upper() + s[1:]
+
+
+def shipped_text(e) -> str:
+    text = plain(e["text"])
+    return text if text == e["text"] else sentence(text)   # a release keeps its name's own case
+
+
 def shipped_alt() -> str:
-    return "Recently shipped: " + "; ".join(f'{e["date"]} {e["text"]} ({e["where"]})' for e in DATA["shipped"])
+    return "Recently shipped: " + "; ".join(
+        f'{e["date"]} {shipped_text(e)} ({e["where"]})' for e in DATA["shipped"])
 
 
 def shipped_card() -> str:
@@ -365,8 +393,50 @@ def shipped_card() -> str:
         svg.text(40, base, date.fromisoformat(e["date"]).strftime("%b %d"), 13, c["faint"], "mono", 400)
         where = e["where"].split("/")[1]
         ww = svg.text(W - 40, base, where, 13, c["faint"], "mono", 400, anchor="end")
-        text = e["text"].replace("`", "")
+        text = shipped_text(e).replace("`", "")
         svg.text(128, base, fit(text, "sans", 400, 16, W - 40 - ww - 32 - 128), 16, c["soft"], "sans", 400)
+    return svg.render()
+
+
+# --------------------------------------------------------------------------- proof card: merged work in other people's repos
+
+def proof_counts() -> tuple[int, int]:
+    merged = DATA["upstream"]["merged"]
+    return len(merged), len({k.split("#")[0] for k in merged})
+
+
+def proof_names() -> list[str]:
+    repos = DATA["upstream"]["repos"]
+    return [repos.get(r, {}).get("badge", r.split("/")[1]) for r in DATA["upstream"]["featured"]]
+
+
+def proof_alt() -> str:
+    prs, projects = proof_counts()
+    return (f"{prs} pull requests merged in {projects} open-source projects, "
+            f"including {', '.join(proof_names())}.")
+
+
+def proof_card() -> str:
+    c = CARD
+    prs, projects = proof_counts()
+    svg = Svg(1000, 176, proof_alt())
+    card_frame(svg)
+    for x, n, label in ((40, prs, "pull requests merged"), (250, projects, "open-source projects")):
+        svg.text(x, 98, str(n), 64, c["ink"], "sans", 400, track=-0.05)
+        svg.text(x, 134, label, 16, c["soft"], "sans", 400)
+    svg.add(f'<rect x="440" y="40" width="1" height="96" fill="{c["line"]}"/>')
+    svg.text(480, 58, "including", 13, c["faint"], "mono", 400)
+    lines = [""]
+    for name in proof_names():   # break between names, never inside one
+        trial = f"{lines[-1]} · {name}" if lines[-1] else name
+        if measure(trial, "sans", 500, 20) > 480:
+            lines.append(name)
+        else:
+            lines[-1] = trial
+    if len(lines) > 2:
+        raise SystemExit("proof card: featured names need more than two lines; feature fewer repos")
+    for i, line in enumerate(lines):
+        svg.text(480, 98 + i * 36, line, 20, c["ink"], "sans", 500)
     return svg.render()
 
 
@@ -447,20 +517,27 @@ def card_img(p, width: str) -> str:
 
 
 def upstream_md() -> list[str]:
+    """The featured repos in the open, every other merge folded below them."""
     up = DATA["upstream"]
     groups: dict[str, list[str]] = {}
     for key in up["merged"]:
         repo, num = key.split("#")
-        note = up["notes"].get(key) or up["titles"].get(key) or f"#{num}"
+        note = up["notes"].get(key) or plain(up["titles"].get(key) or f"#{num}")
         groups.setdefault(repo, []).append(f"{note} ([#{num}](https://github.com/{repo}/pull/{num}))")
-    out = []
-    for repo, items in groups.items():
-        meta = up["repos"].get(repo, {})
+
+    def line(repo: str) -> str:
+        meta, items = up["repos"].get(repo, {}), groups[repo]
         name = f'[{meta.get("name", repo.split("/")[1])}](https://github.com/{repo})'
         head = f'**{meta["org"]}** {name}' if "org" in meta else f"**{name}**"
-        first = items[0]
-        items[0] = first if first.startswith("`") else first[0].upper() + first[1:]
-        out.append(f"- {head}: {', '.join(items)}.")
+        return f"- {head}: {', '.join([sentence(items[0]), *items[1:]])}."
+
+    top = [r for r in up["featured"] if r in groups]
+    rest = [r for r in groups if r not in top]
+    out = [line(r) for r in top]
+    if rest:
+        n = sum(len(groups[r]) for r in rest)
+        out += ["", f"<details><summary>{n} more in {len(rest)} other projects</summary>", "",
+                *[line(r) for r in rest], "", "</details>"]
     return out
 
 
@@ -468,7 +545,7 @@ def card_rows() -> list[str]:
     rows, pair = [], []
     for p in DATA["projects"]:
         if p["size"] == "half":
-            pair.append(card_img(p, "49%"))
+            pair.append(card_img(p, "50%"))
             if len(pair) == 2:
                 rows.append("<p>" + "".join(pair) + "</p>")
                 pair = []
@@ -477,6 +554,11 @@ def card_rows() -> list[str]:
     if pair:
         rows.append("<p>" + "".join(pair) + "</p>")
     return [r for row in rows for r in (row, "")]
+
+
+MERGED_URL = ("https://github.com/search?type=pullrequests&amp;q=" +
+              "+".join(f"{k}%3A{v}" for k, v in (("author", DATA["upstream"]["author"]), ("is", "pr"),
+                                                ("is", "merged"), ("-user", DATA["upstream"]["author"]))))
 
 
 def readme() -> str:
@@ -494,6 +576,8 @@ def readme() -> str:
         "",
         DATA["intro"],
         "",
+        f'<a href="{MERGED_URL}"><img src="assets/proof.svg" width="100%" alt="{attr(proof_alt())}"></a>',
+        "",
         picture("h-built", "Things I've built. Each one is in use.", 'width="100%"'),
         "",
         *card_rows(),
@@ -508,11 +592,13 @@ def readme() -> str:
 
 
 def main(argv: list[str]) -> None:
-    names = argv or ["name", "shipped", *THEMED, *CARDS]
+    names = argv or ["name", "proof", "shipped", *THEMED, *CARDS]
     OUT.mkdir(exist_ok=True)
     for n in names:
         if n == "name":
             (OUT / "name.svg").write_text(name_card())
+        elif n == "proof":
+            (OUT / "proof.svg").write_text(proof_card())
         elif n == "shipped":
             if DATA.get("shipped"):
                 (OUT / "shipped.svg").write_text(shipped_card())
