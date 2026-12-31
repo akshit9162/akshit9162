@@ -112,7 +112,7 @@
       "registry": {
         "type": "npm",
         "package": "fourtheye",
-        "version": "0.8.0"
+        "version": "0.8.2"
       },
       "tagline": "Your agent sleeps until something matters.",
       "description": "Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals.",
@@ -182,6 +182,7 @@
       "Silentely/eSIM-Tools#132": "register WebMCP tools on document.modelContext"
     },
     "merged": [
+      "selemondev/spark-ui#156",
       "Silentely/eSIM-Tools#132",
       "0xErwin1/dbflux#1751",
       "CoWork-OS/CoWork-OS#1351",
@@ -232,15 +233,22 @@
       "agentarea/agentarea#1358": "fix(streams): send each webhook delivery under its own webhook-id",
       "SolidInvoice/SolidInvoice#3256": "Register WebMCP tools on document.modelContext with registerTool",
       "0xErwin1/dbflux#1751": "fix(web): register WebMCP docs tools on document.modelContext",
-      "CoWork-OS/CoWork-OS#1351": "fix(mcp): encode Mcp-Name and send Mcp-Param headers on Streamable HTTP"
+      "CoWork-OS/CoWork-OS#1351": "fix(mcp): encode Mcp-Name and send Mcp-Param headers on Streamable HTTP",
+      "selemondev/spark-ui#156": "fix(docs): register WebMCP tools on document.modelContext"
     }
   },
   "shipped": [
     {
-      "date": "2026-12-30",
-      "text": "fourtheye 0.8.0 on npm",
+      "date": "2026-12-31",
+      "text": "fourtheye 0.8.2",
       "where": "akshit9162/fourtheye",
-      "url": "https://www.npmjs.com/package/fourtheye/v/0.8.0"
+      "url": "https://github.com/akshit9162/fourtheye/releases/tag/v0.8.2"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Fix(docs): register WebMCP tools on document.modelContext",
+      "where": "selemondev/spark-ui",
+      "url": "https://github.com/selemondev/spark-ui/pull/156"
     },
     {
       "date": "2026-12-30",
@@ -259,12 +267,6 @@
       "text": "Fix(mcp): encode Mcp-Name and send Mcp-Param headers on Streamable HTTP",
       "where": "CoWork-OS/CoWork-OS",
       "url": "https://github.com/CoWork-OS/CoWork-OS/pull/1351"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "Register WebMCP tools on document.modelContext with registerTool",
-      "where": "SolidInvoice/SolidInvoice",
-      "url": "https://github.com/SolidInvoice/SolidInvoice/pull/3256"
     }
   ]
 }
