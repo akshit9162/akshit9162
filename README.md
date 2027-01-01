@@ -12,7 +12,7 @@
 
 I build agent infrastructure: release gates, listeners, search and evals. Electrical engineering at BITS Pilani Hyderabad.
 
-<a href="https://github.com/search?type=pullrequests&amp;q=author%3Aakshit9162+is%3Apr+is%3Amerged+-user%3Aakshit9162"><img src="assets/proof.svg" width="100%" alt="31 pull requests merged in 22 open-source projects, including Mozilla, Apache Airflow, Model Context Protocol, OWASP, AutoGPT, GitNexus, Cognizant."></a>
+<a href="https://github.com/search?type=pullrequests&amp;q=author%3Aakshit9162+is%3Apr+is%3Amerged+-user%3Aakshit9162"><img src="assets/proof.svg" width="100%" alt="33 pull requests merged in 24 open-source projects, including Mozilla, Apache Airflow, Model Context Protocol, OWASP, AutoGPT, GitNexus, Cognizant."></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-built-dark.svg"><img src="assets/h-built-light.svg" width="100%" alt="Things I've built. Each one is in use."></picture>
 
@@ -22,7 +22,7 @@ I build agent infrastructure: release gates, listeners, search and evals. Electr
 
 <p><a href="https://github.com/akshit9162/fourtheye"><img src="assets/fourtheye.svg" width="100%" alt="fourtheye: Your agent sleeps until something matters. Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals."></a></p>
 
-<img src="assets/shipped.svg" width="100%" alt="Recently shipped: 2026-12-31 fourtheye 0.8.2 (akshit9162/fourtheye); 2026-12-31 Register WebMCP tools on document.modelContext (selemondev/spark-ui); 2026-12-30 Register WebMCP tools on document.modelContext (Silentely/eSIM-Tools); 2026-12-30 Register WebMCP docs tools on document.modelContext (0xErwin1/dbflux); 2026-12-30 Encode Mcp-Name and send Mcp-Param headers on Streamable HTTP (CoWork-OS/CoWork-OS)">
+<img src="assets/shipped.svg" width="100%" alt="Recently shipped: 2027-01-01 Return PostToolUse warnings as additionalContext (affaan-m/ECC); 2026-12-31 fourtheye 0.8.2 (akshit9162/fourtheye); 2026-12-31 Register WebMCP tools on document.modelContext (selemondev/spark-ui); 2026-12-31 Send each MCP Events subscription's delivery under its own webhook-id (evex-dev/linejs); 2026-12-30 Register WebMCP tools on document.modelContext (Silentely/eSIM-Tools)">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-upstream-dark.svg"><img src="assets/h-upstream-light.svg" width="100%" alt="Merged upstream. Fixes the maintainers took."></picture>
 
@@ -34,8 +34,10 @@ I build agent infrastructure: release gates, listeners, search and evals. Electr
 - **[GitNexus](https://github.com/abhigyanpatwari/GitNexus)**: `detect_changes` maps each diff hunk on the side of the diff the index holds, so deleted functions are no longer missed ([#4148](https://github.com/abhigyanpatwari/GitNexus/pull/4148)).
 - **Cognizant** [agentic-web](https://github.com/cognizant-ai-labs/agentic-web): Say how to update the runtime of an existing site ([#246](https://github.com/cognizant-ai-labs/agentic-web/pull/246)), owners confirm each public read ([#83](https://github.com/cognizant-ai-labs/agentic-web/pull/83)), Rayo added to the agentic websites list ([#84](https://github.com/cognizant-ai-labs/agentic-web/pull/84)), sites can pay for their own default router ([#55](https://github.com/cognizant-ai-labs/agentic-web/pull/55)).
 
-<details><summary>16 more in 15 other projects</summary>
+<details><summary>18 more in 17 other projects</summary>
 
+- **[ECC](https://github.com/affaan-m/ECC)**: Return PostToolUse warnings as additionalContext ([#4645](https://github.com/affaan-m/ECC/pull/4645)).
+- **[linejs](https://github.com/evex-dev/linejs)**: Send each MCP Events subscription's delivery under its own webhook-id ([#331](https://github.com/evex-dev/linejs/pull/331)).
 - **[spark-ui](https://github.com/selemondev/spark-ui)**: Register WebMCP tools on document.modelContext ([#156](https://github.com/selemondev/spark-ui/pull/156)).
 - **[eSIM-Tools](https://github.com/Silentely/eSIM-Tools)**: Register WebMCP tools on document.modelContext ([#132](https://github.com/Silentely/eSIM-Tools/pull/132)).
 - **[dbflux](https://github.com/0xErwin1/dbflux)**: Register WebMCP docs tools on document.modelContext ([#1751](https://github.com/0xErwin1/dbflux/pull/1751)).
