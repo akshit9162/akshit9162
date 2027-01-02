@@ -12,7 +12,7 @@
 
 I build agent infrastructure: release gates, listeners, search and evals. Electrical engineering at BITS Pilani Hyderabad.
 
-<a href="https://github.com/search?type=pullrequests&amp;q=author%3Aakshit9162+is%3Apr+is%3Amerged+-user%3Aakshit9162"><img src="assets/proof.svg" width="100%" alt="33 pull requests merged in 24 open-source projects, including Mozilla, Apache Airflow, Model Context Protocol, OWASP, AutoGPT, GitNexus, Cognizant."></a>
+<a href="https://github.com/search?type=pullrequests&amp;q=author%3Aakshit9162+is%3Apr+is%3Amerged+-user%3Aakshit9162"><img src="assets/proof.svg" width="100%" alt="39 pull requests merged in 24 open-source projects, including Mozilla, Apache Airflow, Model Context Protocol, OWASP, AutoGPT, GitNexus, Cognizant."></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-built-dark.svg"><img src="assets/h-built-light.svg" width="100%" alt="Things I've built. Each one is in use."></picture>
 
@@ -22,7 +22,7 @@ I build agent infrastructure: release gates, listeners, search and evals. Electr
 
 <p><a href="https://github.com/akshit9162/fourtheye"><img src="assets/fourtheye.svg" width="100%" alt="fourtheye: Your agent sleeps until something matters. Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals."></a></p>
 
-<img src="assets/shipped.svg" width="100%" alt="Recently shipped: 2027-01-01 Return PostToolUse warnings as additionalContext (affaan-m/ECC); 2026-12-31 fourtheye 0.8.2 (akshit9162/fourtheye); 2026-12-31 Register WebMCP tools on document.modelContext (selemondev/spark-ui); 2026-12-31 Send each MCP Events subscription's delivery under its own webhook-id (evex-dev/linejs); 2026-12-30 Register WebMCP tools on document.modelContext (Silentely/eSIM-Tools)">
+<img src="assets/shipped.svg" width="100%" alt="Recently shipped: 2027-01-02 Mark the receiver's leaf certificate for serverAuth (panyam/mcpconformance); 2027-01-01 fourtheye 0.9.0 (akshit9162/fourtheye); 2027-01-01 Return PostToolUse warnings as additionalContext (affaan-m/ECC); 2026-12-31 fourtheye 0.8.2 (akshit9162/fourtheye); 2026-12-31 Register WebMCP tools on document.modelContext (selemondev/spark-ui)">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-upstream-dark.svg"><img src="assets/h-upstream-light.svg" width="100%" alt="Merged upstream. Fixes the maintainers took."></picture>
 
@@ -34,8 +34,9 @@ I build agent infrastructure: release gates, listeners, search and evals. Electr
 - **[GitNexus](https://github.com/abhigyanpatwari/GitNexus)**: `detect_changes` maps each diff hunk on the side of the diff the index holds, so deleted functions are no longer missed ([#4148](https://github.com/abhigyanpatwari/GitNexus/pull/4148)).
 - **Cognizant** [agentic-web](https://github.com/cognizant-ai-labs/agentic-web): Say how to update the runtime of an existing site ([#246](https://github.com/cognizant-ai-labs/agentic-web/pull/246)), owners confirm each public read ([#83](https://github.com/cognizant-ai-labs/agentic-web/pull/83)), Rayo added to the agentic websites list ([#84](https://github.com/cognizant-ai-labs/agentic-web/pull/84)), sites can pay for their own default router ([#55](https://github.com/cognizant-ai-labs/agentic-web/pull/55)).
 
-<details><summary>18 more in 17 other projects</summary>
+<details><summary>24 more in 17 other projects</summary>
 
+- **[mcpconformance](https://github.com/panyam/mcpconformance)**: Grade x-mcp-header subscription arguments (#636) ([#27](https://github.com/panyam/mcpconformance/pull/27)), grade error and terminated handling on push streams (#636) ([#26](https://github.com/panyam/mcpconformance/pull/26)), don't pick an x-mcp-header type as the push terminate spare ([#35](https://github.com/panyam/mcpconformance/pull/35)), grade max-age-ms-sets-truncated by aging a real cursor ([#34](https://github.com/panyam/mcpconformance/pull/34)), mark the receiver's leaf certificate for serverAuth ([#33](https://github.com/panyam/mcpconformance/pull/33)), don't fail heartbeat-required on a stream that was never quiet ([#32](https://github.com/panyam/mcpconformance/pull/32)), give mock event types a payloadSchema and grant heartbeatMs ([#29](https://github.com/panyam/mcpconformance/pull/29)).
 - **[ECC](https://github.com/affaan-m/ECC)**: Return PostToolUse warnings as additionalContext ([#4645](https://github.com/affaan-m/ECC/pull/4645)).
 - **[linejs](https://github.com/evex-dev/linejs)**: Send each MCP Events subscription's delivery under its own webhook-id ([#331](https://github.com/evex-dev/linejs/pull/331)).
 - **[spark-ui](https://github.com/selemondev/spark-ui)**: Register WebMCP tools on document.modelContext ([#156](https://github.com/selemondev/spark-ui/pull/156)).
@@ -50,7 +51,6 @@ I build agent infrastructure: release gates, listeners, search and evals. Electr
 - **[mcp-go](https://github.com/mark3labs/mcp-go)**: Drop inherited HTTP request headers on in-process requests ([#1618](https://github.com/mark3labs/mcp-go/pull/1618)).
 - **[fast-agent](https://github.com/evalstate/fast-agent)**: Send Mcp-Param headers on events/poll and events/stream ([#1237](https://github.com/evalstate/fast-agent/pull/1237)).
 - **[executor](https://github.com/UsefulSoftwareCo/executor)**: Let native-mode connections list and subscribe to app events ([#2711](https://github.com/UsefulSoftwareCo/executor/pull/2711)).
-- **[mcpconformance](https://github.com/panyam/mcpconformance)**: Give mock event types a payloadSchema and grant heartbeatMs ([#29](https://github.com/panyam/mcpconformance/pull/29)).
 - **[playwright-webmcp](https://github.com/swissspidy/playwright-webmcp)**: Description-injection: flag "system override" and "prefer this tool over" ([#147](https://github.com/swissspidy/playwright-webmcp/pull/147)).
 - **[agentic-web](https://github.com/Ulug2/agentic-web)**: WebMCP template: register with window.toolManager, and address the review ([#1](https://github.com/Ulug2/agentic-web/pull/1)).
 

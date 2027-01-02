@@ -112,7 +112,7 @@
       "registry": {
         "type": "npm",
         "package": "fourtheye",
-        "version": "0.8.2"
+        "version": "0.14.0"
       },
       "tagline": "Your agent sleeps until something matters.",
       "description": "Listeners for AI agents: email, GitHub, feeds and APIs, with limits and approvals.",
@@ -182,6 +182,12 @@
       "Silentely/eSIM-Tools#132": "register WebMCP tools on document.modelContext"
     },
     "merged": [
+      "panyam/mcpconformance#27",
+      "panyam/mcpconformance#26",
+      "panyam/mcpconformance#35",
+      "panyam/mcpconformance#34",
+      "panyam/mcpconformance#33",
+      "panyam/mcpconformance#32",
       "affaan-m/ECC#4645",
       "evex-dev/linejs#331",
       "selemondev/spark-ui#156",
@@ -238,10 +244,28 @@
       "CoWork-OS/CoWork-OS#1351": "fix(mcp): encode Mcp-Name and send Mcp-Param headers on Streamable HTTP",
       "selemondev/spark-ui#156": "fix(docs): register WebMCP tools on document.modelContext",
       "affaan-m/ECC#4645": "fix(hooks): return PostToolUse warnings as additionalContext",
-      "evex-dev/linejs#331": "fix(cli): send each MCP Events subscription's delivery under its own webhook-id"
+      "evex-dev/linejs#331": "fix(cli): send each MCP Events subscription's delivery under its own webhook-id",
+      "panyam/mcpconformance#27": "feat(events-client): grade x-mcp-header subscription arguments (#636)",
+      "panyam/mcpconformance#26": "feat(events-client): grade error and terminated handling on push streams (#636)",
+      "panyam/mcpconformance#35": "fix(events): don't pick an x-mcp-header type as the push terminate spare",
+      "panyam/mcpconformance#34": "feat(events): grade max-age-ms-sets-truncated by aging a real cursor",
+      "panyam/mcpconformance#33": "fix(events): mark the receiver's leaf certificate for serverAuth",
+      "panyam/mcpconformance#32": "fix(events): don't fail heartbeat-required on a stream that was never quiet"
     }
   },
   "shipped": [
+    {
+      "date": "2027-01-02",
+      "text": "Fix(events): mark the receiver's leaf certificate for serverAuth",
+      "where": "panyam/mcpconformance",
+      "url": "https://github.com/panyam/mcpconformance/pull/33"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "fourtheye 0.9.0",
+      "where": "akshit9162/fourtheye",
+      "url": "https://github.com/akshit9162/fourtheye/releases/tag/v0.9.0"
+    },
     {
       "date": "2027-01-01",
       "text": "Fix(hooks): return PostToolUse warnings as additionalContext",
@@ -259,18 +283,6 @@
       "text": "Fix(docs): register WebMCP tools on document.modelContext",
       "where": "selemondev/spark-ui",
       "url": "https://github.com/selemondev/spark-ui/pull/156"
-    },
-    {
-      "date": "2026-12-31",
-      "text": "Fix(cli): send each MCP Events subscription's delivery under its own webhook-id",
-      "where": "evex-dev/linejs",
-      "url": "https://github.com/evex-dev/linejs/pull/331"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "Register WebMCP tools on document.modelContext",
-      "where": "Silentely/eSIM-Tools",
-      "url": "https://github.com/Silentely/eSIM-Tools/pull/132"
     }
   ]
 }
